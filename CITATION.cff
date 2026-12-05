@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when referring to the result."
+type: generic
+title: "Borel algebraic closures in Hahn fields"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+version: "1.0"
+date-released: "2026-12-06"
+url: "https://ghoulrabbit.github.io/borel-hahn-closures/"
+repository-code: "https://github.com/GhoulRabbit/borel-hahn-closures"

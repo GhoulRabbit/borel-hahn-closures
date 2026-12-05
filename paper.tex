@@ -1,0 +1,141 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\ot}{ot}
+\newcommand{\K}[1]{K_{#1}(k,\Gamma)}
+\hypersetup{pdftitle={Borel algebraic closures in Hahn fields},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Borel algebraic closures in Hahn fields\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+The usual coefficient codes for a Hahn field with rational exponents form a complete coanalytic set. We construct algebraically closed standard Borel subfields within that coding. For a countably infinite ordinal $\delta$, the cutoff requiring supports to have order type less than $\delta$ is an algebraically closed field for every algebraically closed coefficient field and divisible ordered exponent group precisely when $\omega^\delta=\delta$. One fixed countable exponent group detects every failure, over any coefficient field and in each characteristic. Every analytic family of valid coefficient codes over a countable group fits inside a single such cutoff. Consequently a Borel field with a Borel Hahn presentation over coefficients admitting a Borel algebraic closure has a Borel algebraic closure of its own, uniformly for Borel families of presented subfields. This answers the Hahn-presented case of Montalbán and Nies's question.
+
+\section{The coding problem}
+An exponent can approach zero from below infinitely often. In characteristic $p$, for example, a root of $X^p-X=t^{-1}$ uses the exponents $-1/p,-1/p^2,\ldots$. Allow every well-ordered subset of $\mathbb Q$ as a support and all the necessary roots are available, but testing which arrays are valid Hahn series then becomes complete coanalytic. We ask how large a collection of supports we actually need for algebraic closure.
+
+For a field $k$ and an ordered abelian group $\Gamma$, let $k((t^\Gamma))$ be the Hahn field of coefficient arrays $a\in k^\Gamma$ with well-ordered support $\supp a=\{\gamma:a_\gamma\ne0\}$. Multiplication is convolution. For an ordinal $\delta$ set
+\[
+ \K{\delta}=\{a\in k((t^\Gamma)):\ot(\supp a)<\delta\}.
+\]
+Here $\ot$ denotes the ordinal order type. An epsilon number is an ordinal $\delta$ satisfying $\omega^\delta=\delta$, with ordinary ordinal exponentiation. The first is $\varepsilon_0=\sup\{\omega,\omega^\omega,\omega^{\omega^\omega},\ldots\}$.
+
+\begin{theorem}\label{cut}
+Let $\delta$ be a countably infinite ordinal. The following are equivalent.
+\begin{enumerate}
+\item $\delta$ is an epsilon number.
+\item For every algebraically closed field $k$ and every divisible ordered abelian group $\Gamma$, $\K{\delta}$ is an algebraically closed subfield of the Hahn field.
+\item For one fixed field $k_*$, the cutoff $K_\delta(k_*,\Gamma_*)$ is a subfield, where $\Gamma_*=\bigoplus_{q\in\mathbb Q}\mathbb Q e_q$ is ordered by the sign at the greatest nonzero coordinate.
+\end{enumerate}
+In (3) one may prescribe $k_*$ arbitrarily, even a finite field. Under (1) the cutoff is a henselian field for every coefficient field and every ordered abelian exponent group.
+\end{theorem}
+
+A Borel field below means a standard Borel space with Borel field operations and ordinary equality. A Hahn presentation of $F$ is an injective homomorphism into a Hahn field whose coefficient maps on $F$ are Borel. This formulation imposes no common ordinal bound on the input arrays.
+
+\begin{theorem}\label{borel}
+Suppose $k_0$ has a Borel embedding into an algebraically closed Borel field $k$, and $\Gamma_0$ is a countable ordered abelian group. Every Borel field with a Hahn presentation in $k_0((t^{\Gamma_0}))$ embeds in an algebraic, algebraically closed Borel extension. More generally, any analytic family of valid Hahn codes in $k^\Gamma$ for a countable divisible $\Gamma$ lies in a single algebraically closed Borel cutoff $\K{\delta}$. One cutoff works simultaneously for a Borel family of subfields, and their relative algebraic closures inside it form a Borel family.
+\end{theorem}
+
+Montalbán and Nies ask whether every Borel field admits a Borel embedding into an algebraically closed Borel field \cite[Question 2.8]{mn}. He restates the problem as Tianyuan Problem 5.2 \cite{he}. Theorem~\ref{borel} assumes a presentation by coefficient maps. Obtaining such maps for an arbitrary Borel field is outside the theorem. Rayner \cite{rayner} constructed algebraically closed series fields using restrictions on denominators. The theory of subfields given by families of supports is developed further in \cite{kks}. Van den Dries and Ehrlich obtained quantitative bounds for generated supports in their work on surreal fields \cite{ve}. We use their corrected bound, and distinguish the order type of a support from the length of a surreal sign sequence. The sharp converse here uses a single test group in every characteristic.
+
+\section{Arithmetic below an epsilon number}
+Write $\alpha\oplus\beta,\alpha\odot\beta$ for the natural sum and product of ordinals. In Cantor normal form they add and multiply finite polynomials in powers of $\omega$, using natural sums of exponents in the product. An epsilon number $\delta$ is closed downwards under these operations in the following sense: inputs below $\delta$ have output below $\delta$. Indeed finite sums of terms $\omega^\xi$, $\xi<\delta$, lie below $\delta$, and the same observation applied to the finitely many exponents bounds their natural sums.
+
+\begin{lemma}\label{support}
+Suppose $S,T$ are well-ordered subsets of an ordered abelian group, of order types $\alpha,\beta$. Their union has order type at most $\alpha\oplus\beta$ and $S+T$ at most $\alpha\odot\beta$. If $S$ is positive, the monoid $[S]$ of all finite sums, including zero, has order type at most $\omega^{\omega^\alpha}$, and each group element has only finitely many representations as a word in $S$. For $S$ negative in a divisible group, $\bigcup_{n\ge1}p^{-n}S$ has order type at most $\alpha\odot\omega$ for any integer $p\ge2$.
+\end{lemma}
+\begin{proof}
+The maximal order types of the disjoint sum and the componentwise product of well partial orders are their natural sum and product \cite{jp}. A linear image under an order-preserving surjection has no larger order type: choose one representative per image element, order the representatives by their images and use the maximal-order-type bound for suborders. Equivalently, bad sequences in the image lift to bad sequences in the domain. Apply this to disjoint union, addition, and $(s,n)\mapsto p^{-n}s$. The last map is increasing in each variable because $s<0$. The monoid bound is the corrected lemma of \cite[p.~295]{ve}. For finiteness, finite words over the well-order $S$ are well partially ordered by subsequence embedding with letterwise increase (Higman's lemma). Two distinct comparable words have strictly different sums since all letters are positive. An infinite family of distinct words representing one element would have a comparable pair.
+\end{proof}
+
+Fix an epsilon number $\delta$. Lemma~\ref{support} puts sums and products in $\K{\delta}$. For $x\ne0$ write $x=at^\gamma(1-h)$, where $h$ has positive support, of order type below $\delta$. Then
+\[
+ x^{-1}=a^{-1}t^{-\gamma}\sum_{n\ge0}h^n .
+\]
+Every coefficient is a finite sum, and the support is contained in a translate of $[\supp h]$. Since $\omega^{\omega^\alpha}<\delta$ for $\alpha<\delta$, inverses stay in the cutoff. All monomials and constants belong to it. Its natural valuation $v(x)=\min\supp x$ has group $\Gamma$ and residue field $k$.
+
+\begin{lemma}\label{hensel}
+The valued field $\K{\delta}$ is henselian.
+\end{lemma}
+\begin{proof}
+Let a polynomial over the valuation ring have a simple root in its reduction. Translate that root, viewed as a constant, to zero. Write the translated polynomial as $\sum_{i=0}^d (b_i+h_i)Y^i$, with $b_i\in k$, $b_0=0$, $b_1\ne0$, and every $h_i$ of positive valuation or zero. Find a formal series $U$ with constant term zero in $k[[T_0,\ldots,T_d]]$ satisfying
+\[
+ \sum_{i=0}^d(b_i+T_i)U^i=0.
+\]
+After terms below degree $j$ have been chosen, the degree-$j$ equation determines the next homogeneous part by multiplication by $b_1$. Thus the recursion defines $U$ in every degree.
+
+Set $T_i=h_i$, and let $S$ be the finite union of their positive supports. For a fixed exponent, Lemma~\ref{support} allows finitely many words in $S$ and hence finitely many ways of assigning their letters to the $d+1$ variables. Evaluation is therefore well-defined coefficientwise and respects addition and multiplication. The evaluated $U$ has positive valuation or is zero; its support is contained in $[S]$ and has order type below $\delta$. It lifts the designated simple root. This is the simple-root form of Hensel's lemma.
+\end{proof}
+
+\section{The wild characteristic}
+Assume now that $\Gamma$ is divisible and $k$ is algebraically closed. In characteristic $p>0$ the cutoff is perfect: take $p$th roots coefficientwise and divide every exponent by $p$. This preserves the support order type. Write $f=f_-+a+f_+$ by the signs of its exponents. Choose $c\in k$ with $c^p-c=a$. Then
+\begin{equation}\label{as}
+ y=\sum_{n\ge1} f_-^{\,p^{-n}}+c-\sum_{n\ge0}f_+^{\,p^n}
+ \quad\text{satisfies}\quad y^p-y=f .
+\end{equation}
+The negative support has the product bound in Lemma~\ref{support}. The positive support lies in $[\supp f_+]$. At any fixed negative exponent $\eta$, contributions from infinitely many $n$ would put the strictly decreasing sequence $p^n\eta$ in $\supp f_-$. At a positive exponent they would put infinitely many $\eta/p^n$ in $\supp f_+$. Both series in \eqref{as} are consequently Hahn summable, and taking the $p$th power shifts the two indices as asserted.
+
+\begin{proof}[Algebraic closure in Theorem~\ref{cut}]
+Put $K=\K{\delta}$. If $L/K$ is finite Galois, henselianity gives a unique extension of the valuation. The fundamental inequality gives finite residue degree and finite value-group index. The respective extensions are trivial: the residue field is algebraically closed, and if $m\gamma$ belongs to $\Gamma$, divisibility gives its unique $m$th part in $\Gamma$. Ordered groups are torsion-free. Thus $L/K$ is immediate.
+
+For $u\ne0$ in $L$ and $\sigma\in\operatorname{Gal}(L/K)$ we have
+\[
+ v\bigl(\sigma(u)/u-1\bigr)>0
+\]
+with $v(0)=+\infty$. Indeed choose $a\in K$ of value $v(u)$; the nonzero residue of $u/a$ lies in $k$ and is fixed by $\sigma$. If $\sigma$ had prime order $\ell$ invertible in $k$, it would be diagonalizable as a $K$-linear map, since $k$ contains all $\ell$th roots of unity. A nonidentity eigenvalue is a constant of residue different from one, contradicting the displayed inequality on its eigenvector. By Cauchy's theorem the Galois group is trivial in characteristic zero and a $p$-group in characteristic $p$. A nontrivial finite $p$-group has a cyclic quotient of order $p$. Its fixed-field correspondence would give a cyclic degree-$p$ extension, excluded by Artin--Schreier theory and \eqref{as}. Hence there are no nontrivial finite Galois extensions. The field is perfect in both cases, so every irreducible polynomial has degree one.
+\end{proof}
+
+\section{A single group detects the wrong cutoffs}
+For a successor $\delta=\alpha+1\ge\omega$, place a well-ordered copy $I$ of $\alpha$ in a bounded interval of $\mathbb Q$. A series supported on $\{e_q:q\in I\}$ and a monomial at an index above $I$ each satisfy the cutoff in $\Gamma_*$. Their sum has support of type $\alpha+1$.
+
+Let $\delta$ now be a countable limit and assume the cutoff in $\Gamma_*$ is a field. For each $0<\alpha<\delta$ choose $I\subseteq\mathbb Q$ of type $\alpha$. With $h=\sum_{q\in I}t^{e_q}$ both $h$ and $1-h$ satisfy the cutoff. The latter has support of type $1+\alpha<\delta$. In characteristic zero the support of $(1-h)^{-1}$ is the entire monoid on these generators: for a finite multiplicity vector $(m_q)$ the coefficient is the nonzero multinomial with total degree $\sum m_q$. Greatest-index comparison identifies that monoid with $\omega^\alpha$, by Cantor normal form.
+
+In characteristic $p$ some multinomials vanish, but enough survive. Assign pairwise disjoint infinite subsets $D_q\subseteq\mathbb N$ to the countably many $q\in I$. Allow the multiplicity at $q$ to be zero or one member of $\{p^j:j\in D_q\}$. There are $\omega$ choices at each coordinate, in increasing order. For each finite vector of such multiplicities the nonzero base-$p$ digits occupy distinct places. If $m=\sum_q m_q$, then
+\[
+ h^m=\prod_{j:\,p^j\ \mathrm{used}} h^{p^j},
+ \qquad h^{p^j}=\sum_{q\in I}t^{p^j e_q}.
+\]
+The specified monomial occurs exactly once. Independence of the basis $e_q$ and uniqueness of base-$p$ digits force every choice in the product; no other power of $h$ contributes to that exponent. The surviving vectors already have order type $\omega^\alpha$ by increasing relabeling of the coordinate multiplicities. Thus $\omega^\alpha<\delta$ in every characteristic. Taking the supremum over $\alpha<\delta$ gives $\omega^\delta\le\delta$, hence $\omega^\delta=\delta$. This proves the converse in Theorem~\ref{cut}; the preceding field and henselianity argument also proves the field assertion for arbitrary $k_*$ at every epsilon cutoff.
+
+\section{Borel envelopes and relative algebraic closure}
+For countable $\Gamma$, $\supp:k^\Gamma\to2^\Gamma$ is Borel. On subsets of $\Gamma$ the property of being well ordered is coanalytic, and its order type is a coanalytic rank. Concretely one restricts the fixed order to the selected indices and applies the well-order rank on codes for countable linear orders, allowing finite domains. Its strict countable initial segments are Borel and every analytic subset of its domain has bounded rank \cite[Sections 27 and 35]{kechris}. Thus each countable cutoff is Borel in $k^\Gamma$. The coefficient at $\gamma$ of a product is a finite sum: pairs from the two supports giving $\gamma$ form an antichain in their componentwise product and are finite. Given an enumeration of $\Gamma$, the finite nonzero summands can consequently be accumulated by eventually constant Borel partial sums. Inversion is Borel as well, since the equation $xy=1$ has a Borel graph and a unique $y$ on nonzero inputs.
+
+\begin{proof}[Proof of Theorem~\ref{borel}]
+The support types of the analytic family are bounded by a countable ordinal. Pick a countable epsilon number above it, for instance by iterating $\xi\mapsto\omega^\xi$ from a sufficiently large successor and taking the supremum. By Theorem~\ref{cut} this gives a Borel algebraically closed envelope. For the first assertion send coefficients of $k_0$ through the given embedding, enlarge $\Gamma_0$ to its countable ordered divisible hull $\mathbb Q\otimes_{\mathbb Z}\Gamma_0$, and insert zero in the new coordinates. The image of $F$ is Borel by Lusin--Souslin, so the envelope contains the image.
+
+In any algebraically closed Borel envelope $E$, let $F\subseteq E$ be a Borel subfield. Code monic polynomials by their finite coefficient lists. The reducible monic polynomials of positive degree form a Borel set: a nontrivial monic factorization is Borel data and has only finitely many possibilities for each polynomial. The countable-section projection theorem \cite[Theorem 18.10]{kechris} applies. In the Borel relation
+\[
+ \{(P,x):P\text{ monic irreducible over }F,\quad x\in E,\quad P(x)=0\},
+\]
+projection to $x$ is injective by uniqueness of the minimal polynomial. Its Borel image is the relative algebraic closure of $F$ in $E$. This is an algebraically closed algebraic extension: any polynomial over it splits in $E$, and its roots are algebraic over $F$ by transitivity.
+
+For a Borel family $F_z$ carry the parameter $z$ through each of these relations, projecting $(z,P,x)$ to $(z,x)$. The finite-section and injectivity arguments hold fiber by fiber. A common envelope follows by applying boundedness once to the analytic union of the coefficient codes. With varying countable exponent groups, encode their order and group law on countable domains, and restrict each order to the supplied support before using the same well-order rank. The single ordinal bound again suffices. \end{proof}
+
+The coefficients in $\mathbb F_p((t))$, for example, embed in the countable discrete field $\overline{\mathbb F}_p$. The natural presentation is Borel, and $\varepsilon_0$ suffices for all Laurent inputs and their relative algebraic closure. Formula \eqref{as} identifies explicitly where the root of $X^p-X=t^{-1}$ lives in that envelope. For fields of higher-rank series the same proof uses the group order throughout and requires no Archimedean hypothesis.
+
+\begin{proposition}
+For $\Gamma=\mathbb Q$ and any standard Borel coefficient field, the full set of valid coefficient arrays in $k^{\mathbb Q}$ is complete coanalytic.
+\end{proposition}
+\begin{proof}
+Take trees $T$ on finite sequences of natural numbers, with the Kleene--Brouwer order (proper extensions precede the original sequence, otherwise compare at the first differing coordinate). This countable linear order on all finite sequences embeds in $\mathbb Q$ by a fixed map $i$. Send $T$ to the array equal to one on $i[T]$ and zero elsewhere. This is continuous in the coordinate coding. The restricted order on $T$ is a well-order exactly when $T$ is well-founded. An infinite branch descends; on a well-founded tree the order below each node is the ordered sum of the child suborders followed by the node, so induction gives a well-order. Completeness of well-founded trees \cite[Section 27]{kechris} proves the assertion.
+\end{proof}
+
+\noindent\textbf{Acknowledgment.} I initiated this project to investigate published questions in mathematical logic and asked that the results be checked against the original problems and earlier work. Astra, an OpenAI system, developed the support-cutoff argument and the proofs, and assisted with the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{mn} A.~Montalbán and A.~Nies, \emph{Borel structures: a brief survey}, in \emph{Effective Mathematics of the Uncountable}, Lecture Notes in Logic 41 (2013), 124--134. \href{https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf#page=6}{Question 2.8}.
+\bibitem{he} J.~He, Section 5 of \emph{Open Problems in Mathematical Logic} (2026). \href{https://arxiv.org/pdf/2608.26628#page=8}{Problem 5.2}.
+\bibitem{rayner} F.~J.~Rayner, \emph{An algebraically closed field}. \href{https://doi.org/10.1017/S0017089500000422}{Glasgow Mathematical Journal}.
+\bibitem{kks} L.~S.~Krapp, S.~Kuhlmann and M.~Serra, \emph{On Rayner structures}. \href{https://arxiv.org/abs/2004.03239}{arXiv:2004.03239}.
+\bibitem{ve} L.~van den Dries and P.~Ehrlich, \emph{Erratum to ``Fields of surreal numbers and exponentiation''}, Fund.\ Math.\ \textbf{168} (2001), 295--297. \href{https://www.impan.pl/shop/publication/transaction/download/product/88833}{Corrected support bound}.
+\bibitem{jp} D.~H.~J.~de Jongh and R.~Parikh, \emph{Well-partial orderings and hierarchies}, Indag.\ Math.\ \textbf{39} (1977), 195--207. \href{https://doi.org/10.1016/1385-7258(77)90067-1}{Journal article}.
+\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{Book}.
+\end{thebibliography}
+\end{document}
