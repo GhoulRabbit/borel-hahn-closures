@@ -1,19 +1,26 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
-\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\ot}{ot}
 \newcommand{\K}[1]{K_{#1}(k,\Gamma)}
 \hypersetup{pdftitle={Borel algebraic closures in Hahn fields},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Borel algebraic closures in Hahn fields\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 6 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 The usual coefficient codes for a Hahn field with rational exponents form a complete coanalytic set. We construct algebraically closed standard Borel subfields within that coding. For a countably infinite ordinal $\delta$, the cutoff requiring supports to have order type less than $\delta$ is an algebraically closed field for every algebraically closed coefficient field and divisible ordered exponent group precisely when $\omega^\delta=\delta$. One fixed countable exponent group detects every failure, over any coefficient field and in each characteristic. Every analytic family of valid coefficient codes over a countable group fits inside a single such cutoff. Consequently a Borel field with a Borel Hahn presentation over coefficients admitting a Borel algebraic closure has a Borel algebraic closure of its own, uniformly for Borel families of presented subfields. This answers the Hahn-presented case of Montalbán and Nies's question.
@@ -127,7 +134,8 @@ For $\Gamma=\mathbb Q$ and any standard Borel coefficient field, the full set of
 Take trees $T$ on finite sequences of natural numbers, with the Kleene--Brouwer order (proper extensions precede the original sequence, otherwise compare at the first differing coordinate). This countable linear order on all finite sequences embeds in $\mathbb Q$ by a fixed map $i$. Send $T$ to the array equal to one on $i[T]$ and zero elsewhere. This is continuous in the coordinate coding. The restricted order on $T$ is a well-order exactly when $T$ is well-founded. An infinite branch descends; on a well-founded tree the order below each node is the ordered sum of the child suborders followed by the node, so induction gives a well-order. Completeness of well-founded trees \cite[Section 27]{kechris} proves the assertion.
 \end{proof}
 
-\noindent\textbf{Acknowledgment.} I initiated this project to investigate published questions in mathematical logic and asked that the results be checked against the original problems and earlier work. Astra, an OpenAI system, developed the support-cutoff argument and the proofs, and assisted with the manuscript.
+\section*{Acknowledgment}
+I initiated this project to investigate published questions in mathematical logic and asked that the results be checked against the original problems and earlier work. Astra, an OpenAI system, developed the support-cutoff argument and the proofs, and assisted with the manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{mn} A.~Montalbán and A.~Nies, \emph{Borel structures: a brief survey}, in \emph{Effective Mathematics of the Uncountable}, Lecture Notes in Logic 41 (2013), 124--134. \href{https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf#page=6}{Question 2.8}.
