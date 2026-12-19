@@ -4,7 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
 \setlength{\emergencystretch}{2em}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{theorem}{Theorem}[section]\numberwithin{equation}{section}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\ot}{ot}
 \newcommand{\K}[1]{K_{#1}(k,\Gamma)}
@@ -20,130 +20,427 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Borel algebraic closures in Hahn fields\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 6 December 2026
+\vspace{3pt}Version 2.0, 19 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-The usual coefficient codes for a Hahn field with rational exponents form a complete coanalytic set. We construct algebraically closed standard Borel subfields within that coding. For a countably infinite ordinal $\delta$, the cutoff requiring supports to have order type less than $\delta$ is an algebraically closed field for every algebraically closed coefficient field and divisible ordered exponent group precisely when $\omega^\delta=\delta$. One fixed countable exponent group detects every failure, over any coefficient field and in each characteristic. Every analytic family of valid coefficient codes over a countable group fits inside a single such cutoff. Consequently a Borel field with a Borel Hahn presentation over coefficients admitting a Borel algebraic closure has a Borel algebraic closure of its own, uniformly for Borel families of presented subfields. This answers the Hahn-presented case of Montalbán and Nies's question.
+We determine, for each ordered abelian group, which countably infinite strict bounds on the order type of a Hahn support define subfields. The answer is independent of the coefficient field. For rational exponents the least such bound is $\omega^{\omega^\omega}$. Requiring one bound to work for all groups raises the minimum to $\varepsilon_0$. The proof gives sharp bounds for supports of reciprocals, attained with unit coefficients even in positive characteristic. In groups with both discrete and dense components, the order of the components alone can give the wrong answer. We identify the additional obstruction. For every intermediate candidate the orders on a fixed countable rational vector space that give a field form a complete coanalytic set. We also construct uniform Borel algebraic closures for fields presented by Hahn coefficients.
 
-\section{The coding problem}
-An exponent can approach zero from below infinitely often. In characteristic $p$, for example, a root of $X^p-X=t^{-1}$ uses the exponents $-1/p,-1/p^2,\ldots$. Allow every well-ordered subset of $\mathbb Q$ as a support and all the necessary roots are available, but testing which arrays are valid Hahn series then becomes complete coanalytic. We ask how large a collection of supports we actually need for algebraic closure.
+\section{How much room does a reciprocal need?}
 
-For a field $k$ and an ordered abelian group $\Gamma$, let $k((t^\Gamma))$ be the Hahn field of coefficient arrays $a\in k^\Gamma$ with well-ordered support $\supp a=\{\gamma:a_\gamma\ne0\}$. Multiplication is convolution. For an ordinal $\delta$ set
+Let $q_0<q_1<\cdots$ be primes. Even over the field of two elements the series
 \[
- \K{\delta}=\{a\in k((t^\Gamma)):\ot(\supp a)<\delta\}.
+             h=\sum_{j<\omega} t^{\,2-1/q_j}
 \]
-Here $\ot$ denotes the ordinal order type. An epsilon number is an ordinal $\delta$ satisfying $\omega^\delta=\delta$, with ordinary ordinal exponentiation. The first is $\varepsilon_0=\sup\{\omega,\omega^\omega,\omega^{\omega^\omega},\ldots\}$.
+has the following effect. Its support has order type $\omega$, but the support of $(1-h)^{-1}$ has order type $\omega^\omega$. To see the beginnings of the growth, take two different binary places, say $1$ and $4$. In $h^5$ their contributions have exponents $x_i+4x_j$, where $x_i=2-1/q_i$. Fixing $j$ and letting $i$ increase gives a sequence tending to $2+4x_j$. By taking a tail of each sequence we obtain $\omega$ successive blocks of type $\omega$.
 
-\begin{theorem}\label{cut}
-Let $\delta$ be a countably infinite ordinal. The following are equivalent.
+There are two possible losses in this count. Different powers of $h$ might contribute to the same exponent, and within one power a multinomial coefficient might vanish. For the first loss, take both primes larger than $10$. A competing sum has fewer than $10$ terms. Clear all prime denominators in the equality of the two sums. Reducing modulo $q_i$ shows that the two multiplicities at $x_i$ agree modulo $q_i$, hence agree exactly. The same holds at $x_j$, leaving no room for extra terms. For the second loss, $h^5=h\,h^4$ in characteristic two, and the two binary places determine a unique choice in this product. Using $m$ places gives $\omega^m$. The reverse inequality follows from the bounded number of summands below each real bound. We will obtain the same effect without access to prime denominators, including inside intervals of exponents in which each individual Archimedean component is discrete.
+
+For a field $k$ and a totally ordered abelian group $\Gamma$, write $k((t^\Gamma))$ for the Hahn field and put
+\[
+ K_\delta(k,\Gamma)=
+ \{f\in k((t^\Gamma)):\ot(\supp f)<\delta\},\qquad
+ F(a)=\omega^{\omega^a}.
+\]
+Here $\ot$ is order type in increasing order. Throughout, $\delta$ is a countably infinite ordinal and the bound is strict. Products and powers of ordinals are ordinary ones unless marked otherwise.
+
+For positive $x,y$ in $\Gamma$, write $x\ll y$ if $nx<y$ for every positive integer $n$. The Archimedean classes form a chain $I$, in order of increasing magnitude. Two positive elements belong to the same class if each is at most an integer multiple of the other. For $c\in I$, the convex subgroups $\Gamma_{\le c}$ and $\Gamma_{<c}$ consist of zero and the elements whose absolute values have class at most $c$ and below $c$, respectively. The component at $c$ is $\Gamma_{\le c}/\Gamma_{<c}$. By H\"older's theorem it is isomorphic to an ordered subgroup of the reals \cite{holder}.
+
+\begin{theorem}\label{div}
+Suppose $\Gamma$ is nonzero and divisible. Then $\K{\delta}$ is a field exactly in the following cases.
 \begin{enumerate}
-\item $\delta$ is an epsilon number.
-\item For every algebraically closed field $k$ and every divisible ordered abelian group $\Gamma$, $\K{\delta}$ is an algebraically closed subfield of the Hahn field.
-\item For one fixed field $k_*$, the cutoff $K_\delta(k_*,\Gamma_*)$ is a subfield, where $\Gamma_*=\bigoplus_{q\in\mathbb Q}\mathbb Q e_q$ is ordered by the sign at the greatest nonzero coordinate.
+\item $\delta$ is an epsilon number, that is, $\omega^\delta=\delta$.
+\item $\delta=F(\lambda)$ for a nonzero limit ordinal $\lambda$ with $\omega^\lambda\ne\lambda$. Write $\lambda=\beta+\tau$ by removing one copy of its last Cantor term, so $\tau=\omega^\xi$ with $\xi>0$. The chain $I$ has no subset of order type $\omega^\tau$.
 \end{enumerate}
-In (3) one may prescribe $k_*$ arbitrarily, even a finite field. Under (1) the cutoff is a henselian field for every coefficient field and every ordered abelian exponent group.
+Every field in the list is henselian. It is algebraically closed if $k$ is algebraically closed. The same list tests the subfield property when all components are dense in $\mathbb R$, without assuming divisibility.
 \end{theorem}
 
-A Borel field below means a standard Borel space with Borel field operations and ordinary equality. A Hahn presentation of $F$ is an injective homomorphism into a Hahn field whose coefficient maps on $F$ are Borel. This formulation imposes no common ordinal bound on the input arrays.
+For $\Gamma=\mathbb Q$ the chain $I$ has one point, so the least possible $\lambda$ is $\omega$. At the other extreme take the direct sum of copies of $\mathbb Q$ indexed by $\mathbb Q$, with sign decided at the greatest nonzero coordinate. Its chain of classes contains every countable linear order. This one group forces the epsilon numbers, even for a prescribed finite $k$. In between, a chain of type $\omega^\omega$ rules out both $\lambda=\omega$ and $\lambda=\omega\cdot 2$, but permits $\lambda=\omega^2$. The last Cantor term matters even when the total bound increases.
 
-\begin{theorem}\label{borel}
-Suppose $k_0$ has a Borel embedding into an algebraically closed Borel field $k$, and $\Gamma_0$ is a countable ordered abelian group. Every Borel field with a Hahn presentation in $k_0((t^{\Gamma_0}))$ embeds in an algebraic, algebraically closed Borel extension. More generally, any analytic family of valid Hahn codes in $k^\Gamma$ for a countable divisible $\Gamma$ lies in a single algebraically closed Borel cutoff $\K{\delta}$. One cutoff works simultaneously for a Borel family of subfields, and their relative algebraic closures inside it form a Borel family.
+Here is the estimate that accounts for the powers in the criterion. For $S\subseteq\Gamma_{>0}$ write $[S]$ for the monoid of finite sums, including zero, and $S_c$ for the part of $S$ in class $c$. For an interval $J$ of $I$, let $\Gamma_J$ be the quotient of the convex subgroup on the downward closure of $J$ by the convex subgroup on the classes strictly below all of $J$. An interval may have one point. We use
+\[
+ B(a,\theta)=\omega^{\,\omega^a\cdot\theta}.
+\]
+
+\begin{theorem}\label{sharp}
+Let $S\subseteq\Gamma_{>0}$ be well ordered. Let $\theta$ be the order type of the classes it meets. If $\ot(S_c)<F(a)$ in every class, then
+\[
+ \ot\bigl(\supp((1-h)^{-1})\bigr)\le\ot([S])\le B(a,\theta)
+ \quad\text{whenever }\supp h=S.
+\]
+Suppose $a=b+1$, with $b,\theta$ countable. If there are $\theta$ successive disjoint intervals $J$ for which $\Gamma_J$ contains an order copy of $\mathbb Q$, both inequalities are attained simultaneously. One can use just one class per interval, of support type exactly $F(b)$, and take every nonzero coefficient of $h$ equal to $1$. The same $S$ works over every $k$.
 \end{theorem}
 
-Montalbán and Nies ask whether every Borel field admits a Borel embedding into an algebraically closed Borel field \cite[Question 2.8]{mn}. He restates the problem as Tianyuan Problem 5.2 \cite{he}. Theorem~\ref{borel} assumes a presentation by coefficient maps. Obtaining such maps for an arbitrary Borel field is outside the theorem. Rayner \cite{rayner} constructed algebraically closed series fields using restrictions on denominators. The theory of subfields given by families of supports is developed further in \cite{kks}. Van den Dries and Ehrlich obtained quantitative bounds for generated supports in their work on surreal fields \cite{ve}. We use their corrected bound, and distinguish the order type of a support from the length of a surreal sign sequence. The sharp converse here uses a single test group in every characteristic.
+In particular, for rational exponents and $F(b)\le\alpha<F(b+1)$ the maximum order type of the reciprocal support over positive supports of type at most $\alpha$ is $F(b+1)$. It is attained already at the left endpoint. Equality of order types allows gaps in the reciprocal support.
 
-\section{Arithmetic below an epsilon number}
-Write $\alpha\oplus\beta,\alpha\odot\beta$ for the natural sum and product of ordinals. In Cantor normal form they add and multiply finite polynomials in powers of $\omega$, using natural sums of exponents in the product. An epsilon number $\delta$ is closed downwards under these operations in the following sense: inputs below $\delta$ have output below $\delta$. Indeed finite sums of terms $\omega^\xi$, $\xi<\delta$, lie below $\delta$, and the same observation applied to the finitely many exponents bounds their natural sums.
+To state the general test let $\mathcal W$ be the order types of well-ordered subsets of $I$. Let $\mathcal D$ be the order types of well-ordered families of disjoint nonempty intervals $J$ of $I$ for which $\Gamma_J$ contains an order copy of $\mathbb Q$, in their order from left to right. Both collections are downward closed. All copies of $\mathbb Q$ in this definition are copies as linear orders. This allows groups with no nonzero divisible subgroup.
+
+\begin{theorem}\label{general}
+For any ordered abelian group $\Gamma$ the following rules classify all $\delta$ for which $\K{\delta}$ is a field.
+\begin{enumerate}
+\item Every epsilon number works.
+\item Suppose $\delta$ is not an epsilon number and $\Gamma$ contains no order copy of $\mathbb Q$. Then $I$ is a well-order, say of type $\zeta$, and the condition is $\delta>\omega^\zeta$. In this case the cutoff gives the entire Hahn field.
+\item Suppose $\delta$ is not an epsilon number and $\Gamma$ contains an order copy of $\mathbb Q$. Then one needs $\delta=F(\lambda)$ with $\lambda$ a nonzero limit. With $\tau$ as in Theorem~\ref{div}, the two necessary and sufficient conditions are
+\begin{equation}\label{both}
+             \omega^\lambda\notin\mathcal W,\qquad
+             \omega^\tau\notin\mathcal D .
+\end{equation}
+\end{enumerate}
+In all cases where the cutoff is a field it is henselian.
+\end{theorem}
+
+For example, let $\lambda=\omega\cdot2$. In an ordered direct sum with a bottom copy of $\mathbb Q$ followed by $\omega^\omega$ copies of $\mathbb Z$, both tests pass. Replace the integer groups by copies of $\mathbb Q$ and the second test fails, although the chain of classes has stayed the same. Keep the integer groups but extend their index to $\omega^{\omega\cdot 2}$ and the first test alone fails. These examples use greatest-coordinate comparison throughout.
+
+The classification has a descriptive consequence. For any fixed $\delta=F(\lambda)$ as in case~(3), deciding whether the cutoff is a field is complete coanalytic even when the group law is fixed and only its order varies. On the other hand every Borel field presented by countably many Hahn coefficient maps admits a Borel algebraic closure whenever the coefficient field does. Sections~\ref{families} and~\ref{complex} give the precise uniform versions.
+
+\paragraph{Earlier results.}
+Rayner \cite{rayner} constructs algebraically closed fields by restricting series supports. Krapp, Kuhlmann and Serra \cite[Proposition~3.15 and Theorem~3.18]{kks} characterize support families giving fields in characteristic zero. Their Example~3.19 illustrates the difficulty with arbitrary support families in characteristic two. For the order-type cutoffs considered here we get identical tests in all characteristics. The corrected bound of van den Dries and Ehrlich \cite[p.~295]{ve} gives $\ot([S])\le F(\ot(S))$, sufficient for the uniform epsilon bound. Theorem~\ref{sharp} instead measures separately the number of classes and the order types inside them. Wang and Yuan study the order types of supports of $p$-adic Hahn series algebraic over $\mathbb Q_p$ \cite{wy}. Our reciprocal can start with an arbitrary positive support subject to the indicated bounds.
+
+Version~1 of this preprint \cite{first} proved the uniform epsilon criterion and the Borel envelope result. The fixed-group classification, sharp reciprocal estimate and parameter complexity are new to this version.
+
+\section{Counting sums by their largest class}\label{upper}
+
+For ordinals we use $\oplus$ for natural sum and $\odot$ for natural product. In Cantor normal form these are polynomial addition and multiplication, with exponents combined by natural sum in multiplication. We will use the following rules:
+\begin{align}
+ x,y<\omega^a &\ \Longrightarrow\ x\oplus y<\omega^a,\label{nas}\\
+ x,y<F(a) &\ \Longrightarrow\ x\oplus y,\ x\odot y<F(a),\label{nap}\\
+ (\omega^a\cdot i)\oplus\omega^a&=\omega^a\cdot(i+1),\label{boundary}\\
+ (u\oplus v)+d&\le u\oplus(v+d).\label{append}
+\end{align}
+For \eqref{nas} look at the exponents of the finitely many terms. Applying it to the exponents in turn gives \eqref{nap}. All exponents of $\omega^a\cdot i$ are at least $a$, which proves \eqref{boundary}. For \eqref{append}, ordinary addition of $d\ne0$ discards terms of exponent smaller than the leading exponent of $d$. On the right it discards those terms in $v$ alone. At the leading exponent the coefficients on both sides agree.
 
 \begin{lemma}\label{support}
-Suppose $S,T$ are well-ordered subsets of an ordered abelian group, of order types $\alpha,\beta$. Their union has order type at most $\alpha\oplus\beta$ and $S+T$ at most $\alpha\odot\beta$. If $S$ is positive, the monoid $[S]$ of all finite sums, including zero, has order type at most $\omega^{\omega^\alpha}$, and each group element has only finitely many representations as a word in $S$. For $S$ negative in a divisible group, $\bigcup_{n\ge1}p^{-n}S$ has order type at most $\alpha\odot\omega$ for any integer $p\ge2$.
+If $A,C\subseteq\Gamma$ are well ordered of types $\alpha,\gamma$, then $A\cup C$ and $A+C$ are well ordered of types at most $\alpha\oplus\gamma$ and $\alpha\odot\gamma$, respectively. For positive well-ordered $S$, the monoid $[S]$ is well ordered, with only finitely many word representations of each element.
 \end{lemma}
 \begin{proof}
-The maximal order types of the disjoint sum and the componentwise product of well partial orders are their natural sum and product \cite{jp}. A linear image under an order-preserving surjection has no larger order type: choose one representative per image element, order the representatives by their images and use the maximal-order-type bound for suborders. Equivalently, bad sequences in the image lift to bad sequences in the domain. Apply this to disjoint union, addition, and $(s,n)\mapsto p^{-n}s$. The last map is increasing in each variable because $s<0$. The monoid bound is the corrected lemma of \cite[p.~295]{ve}. For finiteness, finite words over the well-order $S$ are well partially ordered by subsequence embedding with letterwise increase (Higman's lemma). Two distinct comparable words have strictly different sums since all letters are positive. An infinite family of distinct words representing one element would have a comparable pair.
+By de Jongh and Parikh \cite{jp}, the maximal order types of the disjoint sum and the componentwise product of two well partial orders are the natural sum and product of their maximal order types. A strictly order-preserving map onto a linear order gives a well-order of no larger type. Indeed a descending sequence would lift to a bad sequence, and after choosing one preimage at each point the induced linear extension on these representatives extends to a linear extension of the whole partial order. Any such extension is a well-order, since a descending sequence in it would again be bad. Take inclusion on each summand for the union and addition on the product. In particular the ordinary ordinal product is bounded by the natural product, since the lexicographic order with the second coordinate first is a linear extension.
+
+For the second assertion order words by subsequence embedding with letterwise increase. By Higman's lemma \cite{higman} this is a well partial order. Strict comparison strictly increases the sum, since extra letters are positive. The same descending-sequence argument applies, and each fiber is an antichain, hence finite.
 \end{proof}
 
-Fix an epsilon number $\delta$. Lemma~\ref{support} puts sums and products in $\K{\delta}$. For $x\ne0$ write $x=at^\gamma(1-h)$, where $h$ has positive support, of order type below $\delta$. Then
+\begin{proof}[Upper bound in Theorem~\ref{sharp}]
+First keep just one class $c$. A nonempty $S_c$ has a least element $s$. Each positive $z\in[S_c]$ has the same class as $s$, so $Ns>z$ for some integer $N$. All sums below $z$ use fewer than $N$ letters. Their order type is less than $F(a)$ by Lemma~\ref{support} and \eqref{nap}. Each proper initial segment is thus bounded in type by $F(a)$, strictly, and
 \[
- x^{-1}=a^{-1}t^{-\gamma}\sum_{n\ge0}h^n .
+                         \ot([S_c])\le F(a).
 \]
-Every coefficient is a finite sum, and the support is contained in a translate of $[\supp h]$. Since $\omega^{\omega^\alpha}<\delta$ for $\alpha<\delta$, inverses stay in the cutoff. All monomials and constants belong to it. Its natural valuation $v(x)=\min\supp x$ has group $\Gamma$ and residue field $k$.
+Indeed a singleton $S_c$ already gives equality for $a=0$.
+
+The classes met by $S$ are well ordered because the class map is nondecreasing on positive elements. List them as $(c_i)_{i<\theta}$. Let $M_i$ be the monoid from the first $i$ classes. Every sum using a later class exceeds all of $M_i$, so these monoids are initial segments of one another. We prove $\ot(M_i)\le B(a,i)$. The assertion at zero is $\ot(\{0\})=1$. At a successor, $M_{i+1}=M_i+[S_{c_i}]$ and
+\[
+ \ot(M_{i+1})\le B(a,i)\odot F(a)
+ =\omega^{(\omega^a\cdot i)\oplus\omega^a}
+ =B(a,i+1)
+\]
+by \eqref{boundary}. At a limit take the supremum, using the initial-segment property and finiteness of each word. Finally
+\[
+                      (1-h)^{-1}=\sum_{m\ge0}h^m
+\]
+is defined coefficientwise by Lemma~\ref{support} and is supported on $[S]$.
+\end{proof}
+
+\subsection*{Intervals in the chain of classes}
+
+We record how to recognize the intervals that occur in $\mathcal D$. In a nonzero real subgroup either there is a least positive element and the group is cyclic, or positive elements occur arbitrarily close to zero and the group is dense. A positive infimum must be attained, since two distinct elements sufficiently close to it would have a smaller positive difference. We call the former components discrete.
+
+\begin{lemma}\label{interval}
+An interval $J$ qualifies for $\mathcal D$ exactly when it contains a nondiscrete component or a strictly decreasing infinite sequence of classes. In the other case the chain $J$ is a well-order of some type $d$. Every well-ordered subset of $\Gamma_J$ then has order type at most $\omega^d$, and this bound is attained.
+\end{lemma}
+\begin{proof}
+A dense component contains an order copy of $\mathbb Q$, which can be lifted by choosing representatives. Given decreasing classes $c_1>c_2>\cdots$, choose positive representatives $e_i$. Finite binary fractions in $(0,1)$, written with terminating expansions, embed by replacing $2^{-i}$ by $e_i$. At the first differing digit the larger class dominates the finite remaining sum. These fractions form a countable dense linear order without endpoints.
+
+Otherwise $J$ is well ordered and the components are cyclic. Choose a representative of the positive generator in each component. Subtracting the appropriate integer multiple of the representative at the greatest occupied class strictly lowers that class until the remainder vanishes. This gives an ordered isomorphism with the direct sum of $d$ copies of $\mathbb Z$ under greatest-coordinate comparison. The submonoid of vectors with nonnegative coordinates has type $\omega^d$ by Cantor normal form.
+
+For the upper bound translate a nonempty well-ordered set by its minimum so it is nonnegative. At a successor $d=e+1$ the top coordinate ranges over a subset of the nonnegative integers and each fiber has order type at most $\omega^e$ by induction. At a limit the portions in earlier direct sums are initial segments and exhaust the set. The bound at $d=0$ is $1$.
+
+Finally this ordered sum contains no order copy of $\mathbb Q$. At a successor, two distinct rationals must share a top coordinate, since the integers admit no order copy of $\mathbb Q$. The interval between them would give a copy at the previous stage. At a limit, any two bounding points lie in a common earlier convex subgroup. The same interval argument finishes the induction.
+\end{proof}
+
+\section{Keeping enough terms in positive characteristic}\label{lower}
+
+Fix a countable ordinal $b$ and put $\rho=F(b)$. In particular $\rho$ is an infinite limit ordinal and $u+v<\rho$ whenever $u,v<\rho$. Every final segment of a well-order of type $\rho$ still has type $\rho$ if it is nonempty. Deleting finitely many points also preserves this type.
+
+\begin{lemma}\label{local}
+If $\Gamma_J$ contains an order copy of $\mathbb Q$, there is a set $X=\{x_j:j\in\mathbb N\}$ of positive elements of a single class in $\Gamma_J$, of order type $\rho$, with the following two properties. The enumeration by $j$ need not be increasing.
+\begin{enumerate}
+\item For every $M\ge1$, a sum of $M$ elements of $X$ with all indices $j>2M$ has a unique multiplicity vector among \emph{all} finite sums in $X$.
+\item Given $u<v$ in $X$ and an integer $N\ge1$, some nonempty final segment $Y$ of $X$ satisfies
+\[
+                    N|x-y|<v-u\qquad(x,y\in Y).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assume first that some component is dense. Work in its image $G\subseteq\mathbb R$. Choose disjoint open subintervals of $(1,2)$ ordered like $\rho$. This is possible by embedding the countable order obtained by replacing each point of $\rho$ by two consecutive points into the rationals in $(1,2)$ and using those pairs as endpoints. Enumerate the intervals by the natural numbers in any order. Choose $r_j\in G$ in interval $j$, avoiding the equations
+\begin{equation}\label{avoid}
+ \sum_{i=0}^j d_i r_i=0,\qquad
+ d_i\in\mathbb Z,\quad |d_i|\le j,\quad d_j\ne0 .
+\end{equation}
+At each step there are finitely many forbidden values. Lift the $r_j$ to elements $x_j$ in the chosen class.
+
+Project a competing sum to $G$. Its length is less than $2M$ because the prescribed value is below $2M$ and each letter exceeds $1$. If the largest index at which multiplicities differ is $j>2M$, their difference violates \eqref{avoid}. If all multiplicities above $2M$ agree, the competitor already contains every prescribed letter, and extra positive letters would increase the sum. This proves (1). For (2) take a sufficiently small left neighborhood of the supremum of the $r_j$. The required inequality is strict already in the component and therefore holds for the lifts.
+
+Now suppose $J$ contains decreasing classes $c_0>c_1>\cdots$, with positive representatives $e_i$. Use the same intervals, rescaled to $(0,1)$, and choose in each a terminating binary fraction. We may require all lengths $\ell_j$ of the terminating expansions to be distinct, since each open interval allows arbitrarily large lengths with final digit $1$. Write $b_{ji}$ for the binary digits. Put
+\begin{equation}\label{mark}
+       x_j=e_0+\sum_{i=1}^{\ell_j} b_{ji}e_{2i}-e_{2\ell_j+1}.
+\end{equation}
+All these elements have class $c_0$. The last negative term marks a coordinate used by no other generator. It also preserves the order of the fractions. When two digit strings first differ within their common length, the corresponding even coordinate decides. When one is a proper prefix, its negative term makes it smaller than every such extension. The $e_i$ are independent over the integers by greatest-class comparison, so each marked coordinate recovers the multiplicity exactly. This proves (1) for every sum without a size restriction.
+
+For (2), fix the first coordinate where $v$ and $u$ differ. The projections to all coordinates through that one take finitely many values on $X$ and are nondecreasing in lexicographic order. On a final segment they are constant. Every difference on this segment is of strictly smaller class than $v-u$, or is zero. Multiplying by $N$ preserves the strict bound.
+\end{proof}
+
+A positive marker in \eqref{mark} would reverse the comparison between a prefix and its extensions.
+
+\begin{lemma}\label{weights}
+Let $X$ be as in Lemma~\ref{local}. If $A$ is obtained by deleting finitely many points and $n_1,\ldots,n_m$ are positive integers, then
+\[
+ \ot\{n_1y_1+\dots+n_my_m:y_j\in A\}
+                  \ \ge\ \rho^m .
+\]
+The assertion holds also after passing to any nonempty final segment of $A$.
+\end{lemma}
+\begin{proof}
+Such a segment still has type $\rho$ and has property (2) of Lemma~\ref{local}. Induct on $m$. The case $m=1$ follows by positive scaling. Write the current segment in increasing order as $(z_i)_{i<\rho}$. Use $z_{i+1}$ as last letter in block $i$, which is possible since $\rho$ is a limit. With $N=n_1+\cdots+n_{m-1}$, take the other $m-1$ letters from a final segment whose differences multiplied by $N$ have absolute value less than $z_{i+1}-z_i$.
+
+Every sum in block $i$ exceeds every sum in an earlier block. Indeed, the earlier last letter is at most $z_i$. The possible loss from the remaining letters is less than $z_{i+1}-z_i$. To see this, let $y$ be the least of the current remaining letters and $x$ the greatest of the earlier remaining letters. If $x>y$, then $x$ lies in the same final segment as $y$, and the loss is at most $N(x-y)$. Each block has type at least $\rho^{m-1}$ by induction. Reading them in order gives $\rho^{m-1}\cdot\rho$.
+\end{proof}
+
+\begin{lemma}\label{digits}
+Let $h=\sum_{x\in S} t^x$ for positive well-ordered $S$. Suppose an exponent has a unique finite multiplicity vector in $S$. In characteristic zero it occurs in $(1-h)^{-1}$. In characteristic $p>0$ it occurs with coefficient $1$ if its multiplicities can be obtained by assigning finitely many distinct powers of $p$ to the generators and adding the powers assigned to each generator.
+\end{lemma}
+\begin{proof}
+The multiplicity vector fixes the length $M$. In characteristic zero its coefficient in $h^M$ is a positive multinomial. In characteristic $p$ let $D$ be the set of digit positions used. Frobenius gives
+\[
+        h^M=\prod_{j\in D}h^{p^j}
+            =\prod_{j\in D}\left(\sum_{x\in S}t^{p^j x}\right).
+\]
+A choice in the product assigns each digit to one generator. Each generator's multiplicity determines its assigned digits by uniqueness of the base-$p$ expansion. Consequently just one choice gives the exponent. All coefficient calculations reduce to finite sums by Lemma~\ref{support}.
+\end{proof}
+
+\begin{proof}[Attainment in Theorem~\ref{sharp}]
+Use the given intervals $(J_i)_{i<\theta}$. In each $\Gamma_{J_i}$ take a copy $X_i$ from Lemma~\ref{local} and lift its elements to the convex subgroup on the downward closure of $J_i$. Each lift is positive, with class in $J_i$. Write $S$ for the union of the lifted copies and $h=\sum_{x\in S}t^x$. Then $\ot(S)=F(b)\cdot\theta$. For characteristic zero set $p=2$ in the construction of the sets below. In positive characteristic use the characteristic itself.
+
+Give each $i$ its own infinite set $D_i\subseteq\mathbb N$, with these sets pairwise disjoint. In $\Gamma_{J_i}$ keep zero and all the sums
+\begin{equation}\label{choose}
+ \sum_{j\in E}p^j x_{r(j)},\qquad
+ \varnothing\ne E\subseteq D_i\text{ finite},\qquad
+ r(j)>2\sum_{j\in E}p^j .
+\end{equation}
+The $x_{r(j)}$ are from the enumeration of $X_i$. The bound on their indices gives unique multiplicities by Lemma~\ref{local}. For each $m\ge1$ we can fix $E$ of size $m$ and vary the $m$ letters independently in a cofinite subset. By Lemma~\ref{weights} the resulting set has type at least $\rho^m$. The retained set $C_i$, including zero, therefore has type at least
+\[
+         \sup_{m<\omega}\rho^m
+         =\omega^{\omega^b\cdot\omega}
+         =F(b+1).
+\]
+
+Lift a retained sum by its prescribed multiplicities. Every sum of finitely many such lifts from distinct intervals has a unique multiplicity vector in all of $S$. In a competing expression project to the quotient for the greatest interval occurring on either side. Lower intervals disappear. In that quotient, uniqueness from Lemma~\ref{local}, or positivity for the zero sum, forces the same multiplicities. Subtract the matched lifts and continue down the finite list. Since the $D_i$ are disjoint, Lemma~\ref{digits} now puts every retained combination into the reciprocal.
+
+The greatest interval at which two retained vectors differ decides their comparison. Indeed equal projected sums have identical lifts by uniqueness. Thus on passing from the first $i$ intervals to the first $i+1$, each choice in $C_i$ gives a whole copy of the previous order, with the zero choice first. At a limit take the union of these initial segments. Thus the type at the last stage is at least
+\[
+                   F(b+1)^\theta=B(b+1,\theta)
+\]
+by continuity. The upper bound proved in Section~\ref{upper} applies, since each chosen class has support type $F(b)<F(b+1)$. It forces equality throughout. The construction of $S$ preceded the choice of $p$.
+\end{proof}
+
+\section{The two obstructions}\label{classification}
+
+We first prove necessity. A preliminary observation will also deal with the case in which $\Gamma$ contains no copy of the rational order.
+
+\begin{lemma}\label{thin}
+If $I$ contains a copy of a countable ordinal $t$, there is a positive support of type $t$ whose geometric series has support of type at least $\omega^t$, in every characteristic.
+\end{lemma}
+\begin{proof}
+Use one positive representative per class in the copy. Distinct classes give integer-linear independence. In characteristic zero all multiplicities occur. In characteristic $p>0$ assign to each class an infinite set of digit positions, with disjoint sets for different classes. Allow either zero or a single $p$-power from the assigned set at that class. Lemma~\ref{digits} applies to each finite choice. With or without this restriction there are $\omega$ increasing choices in each coordinate, starting with zero. Greatest-coordinate comparison of finite vectors gives $\omega^t$.
+\end{proof}
+
+If $\Gamma$ has no copy of $\mathbb Q$, apply Lemma~\ref{interval} to all classes, or take $\zeta=0$ for the zero group. For $\delta>\omega^\zeta$ the entire Hahn field is available. For a successor $\delta\le\omega^\zeta$, take the first $\delta$ points in a well-ordered subset of type $\omega^\zeta$. Splitting off the last point gives two series in the cutoff whose sum lies outside. For a limit $\delta\le\omega^\zeta$ which is not an epsilon number, choose $t<\delta$ with $t\le\zeta$ and $\omega^t\ge\delta$. If $\zeta<\delta$ take $t=\zeta$. Otherwise use $\omega^\delta>\delta$ and continuity. Lemma~\ref{thin} supplies $h$ such that $1-h$ has support type $1+t<\delta$, but its inverse violates the cutoff.
+
+Now assume $\Gamma$ contains a copy of $\mathbb Q$. A field cutoff must have $\delta>\omega$, by the reciprocal of $1-t^\gamma$ for any $\gamma>0$. By Theorem~\ref{sharp} with one interval, it must satisfy
+\begin{equation}\label{jump}
+              F(b)<\delta\quad\Longrightarrow\quad F(b+1)<\delta.
+\end{equation}
+Indeed the support of $1-h$ still has type $F(b)$, since $1+F(b)=F(b)$. The function $F$ is strictly increasing, continuous at nonzero limits and unbounded. There is a largest $b$ with $F(b)\le\delta$, by continuity and $F(0)=\omega$. Condition \eqref{jump} forces $\delta=F(b)$, and excludes a successor $b$. Thus $\delta=F(\lambda)$ with $\lambda$ a nonzero limit.
+
+We can set aside the epsilon numbers for now. Since $\lambda\le\omega^\lambda\le F(\lambda)$, the equality $\omega^{F(\lambda)}=F(\lambda)$ holds exactly when $\omega^\lambda=\lambda$, by injectivity of exponentiation. In the remaining cases write
+\[
+ \lambda=\beta+\tau,\qquad \tau=\omega^\xi,\quad \xi>0,\qquad
+ \kappa=\omega^\lambda,\qquad T=\omega^\tau=F(\xi).
+\]
+Then $T\le\kappa<\delta=\omega^\kappa$. If $\kappa\in\mathcal W$, Lemma~\ref{thin} gives a forbidden inverse, since $1+\kappa=\kappa$. If $T\in\mathcal D$, apply Theorem~\ref{sharp} to $T$ intervals with $b=\beta$. The support of $1-h$ has type $F(\beta)\cdot T<\delta$ by \eqref{nap} and the ordinary product bound by the natural product. Its reciprocal has type
+\begin{equation}\label{reach}
+ B(\beta+1,T)=\omega^{\,\omega^{\beta+1}\cdot\omega^\tau}
+ =\omega^{\,\omega^{\beta+\tau}}=\delta ,
+\end{equation}
+since $1+\tau=\tau$. This is the obstruction in the second example after Theorem~\ref{general}. Taking one generator per class there gives only $\omega^T<\delta$.
+
+\subsection*{Why the last term suffices}
+
+For later use, whenever $a<\lambda$ and $t<T$ we have
+\begin{equation}\label{margin}
+                      \omega^a\cdot t<\kappa .
+\end{equation}
+Choose $v<\tau$ with $t<\omega^v$, using continuity at the limit $\tau$. Since $a<\beta+\tau$, choose $u<\tau$ with $a\le\beta+u$. Now $u+v<\tau$ by additive indecomposability, so $a+v<\lambda$. Thus the left side of \eqref{margin} is below $\omega^{a+v}<\kappa$. Equality at the boundary is possible even without the extra successor in \eqref{reach}, since $\omega^\beta\cdot T=\kappa$.
+
+For an epsilon number $\delta$, we have $F(\delta)=\delta$. If $S$ has type $\alpha<\delta$, take $a<\delta$ with $\alpha<F(a)$ by continuity. The number of classes met, in their order, has type $\theta\le\alpha$. Theorem~\ref{sharp} bounds the monoid by $B(a,\theta)<\delta$, because $\omega^a,\theta<\delta$ and $\delta=F(\delta)$ is closed under ordinal products below it. This also gives a direct proof for the uniform case.
+
+\subsection*{Putting the discrete intervals together}
+
+It remains to show that the two tests in \eqref{both} suffice for a non-epsilon candidate. We prove
+\begin{equation}\label{mono}
+ S\subseteq\Gamma_{>0},\quad \ot(S)<\delta
+             \quad\Longrightarrow\quad \ot([S])<\delta
+\end{equation}
+for every well-ordered $S$. Fix $a<\lambda$ with $\ot(S)<F(a)$, and put $q=\omega^a$. A separate factor $F(a)$ for every class can give a bound beyond $\delta$. For consecutive discrete classes one factor $F(a)$ suffices for all the choices of lifts.
+
+List the classes met by $S$ as $(c_j)_{j<\sigma}$. Let $H_j$ be the initial part of $I$ covered by all classes at most $c_i$ for some $i<j$. Thus $H_0=\varnothing$ and $H_j$ is the union at a limit. The successive differences
+\[
+              J_j=H_{j+1}\setminus H_j
+\]
+are intervals, each containing precisely one class met by $S$. The gaps in $I$ are included in these intervals. Mark $J_j$ if $\Gamma_{J_j}$ contains an order copy of $\mathbb Q$. Their ordered list has type $r<T$ by the test on $\mathcal D$. Leave each marked interval separate and join each maximal run of unmarked intervals into one piece. Every such run is a well-ordered sum of well-orders of discrete components by Lemma~\ref{interval}. The pieces, in increasing order, have type $s\le2\cdot r+1<T$. To see the bound, allow one run before each marked interval and one at the end. The strict inequality follows since $T=F(\xi)$ and $r<T$.
+
+For each piece $i<s$ let $d_i$ be zero if it is marked and otherwise its order type as a chain of classes. Write
+\[
+           D_i=\sum_{j<i}d_j,\qquad D_s<\kappa .
+\]
+Indeed the union of the unmarked runs is a well-ordered subset of $I$ of type $D_s$, so the test on $\mathcal W$ applies. This count includes all the intervening classes within the runs, even those missed by $S$.
+
+Let $M_i$ be the monoid from the first $i$ pieces. Suppose $\ot(M_i)\le\omega^A$. We claim that
+\begin{equation}\label{step}
+              \ot(M_{i+1})\le\omega^{(A\oplus q)+d_i}.
+\end{equation}
+For a marked piece only one class contributes letters. Its monoid has type at most $F(a)$ by the single-class argument of Section~\ref{upper}. A natural product with $\omega^A$ gives \eqref{step}.
+
+For an unmarked run project onto the quotient for the run, killing the earlier convex subgroup. The images of the new letters are positive and well ordered. Their monoid is a well-ordered set in this quotient, hence has type at most $\omega^{d_i}$ by Lemma~\ref{interval}. Fix a projected sum. It has only finitely many words in the projected letters by Lemma~\ref{support}. For a word of length $m$ every set of lifts of an individual letter is a subset of $S$. Hence the sums of its lifts have order type less than $F(a)$ by $m$ applications of \eqref{nap}, with the empty word contributing just zero. The finite union over projected words retains that strict bound. Adding arbitrary elements of $M_i$ puts the entire fiber below or at
+\[
+                      \omega^A\odot F(a)=\omega^{A\oplus q}
+\]
+in order type. Distinct fibers follow one another in quotient order. Ordinary multiplication by $\omega^{d_i}$ yields \eqref{step}.
+
+We finish the count without commuting any ordinal sums of the $d_i$. At every stage
+\[
+             \ot(M_i)\le\omega^{A_i},\qquad
+             A_i=(q\cdot i)\oplus D_i .
+\]
+The initial bound is $1$. The successor estimate follows from
+\begin{align*}
+ (A_i\oplus q)+d_i
+ &=\bigl((q\cdot(i+1))\oplus D_i\bigr)+d_i\\
+ &\le(q\cdot(i+1))\oplus(D_i+d_i)=A_{i+1}
+\end{align*}
+by \eqref{boundary} and \eqref{append}. At limits the monoids form an increasing union of initial segments and all earlier $A_j$ are bounded by $A_i$. Monotonicity suffices here even though natural addition need not be continuous. Finally $q\cdot s<\kappa$ by \eqref{margin} and $D_s<\kappa$, so $A_s<\kappa$ by \eqref{nas}. This proves \eqref{mono}.
+
+\begin{proof}[Field assertions in Theorems~\ref{general} and~\ref{div}]
+For the proper cutoffs under consideration $\delta=F(\lambda)$, with an epsilon number allowed. Lemma~\ref{support} and \eqref{nap} give closure under addition and multiplication. Constants and monomials belong to the cutoff. For $f\ne0$, write $f=c t^\gamma(1-h)$ with $c\in k^\times$ and positive support for $h$. Removing the first term and translating preserves the required bound. Now \eqref{mono}, or the epsilon estimate, gives $f^{-1}$ in the cutoff.
+
+If all components are dense, singletons already qualify for $\mathcal D$, so $\mathcal D=\mathcal W$ by choosing one class per interval for the other inclusion. Since $T\le\kappa$, only the test at $T$ remains. In a divisible group each nonzero component is divisible and therefore dense. This proves the asserted lists.
+\end{proof}
+
+\section{Henselianity and algebraic closure}\label{roots}
+
+Let $K$ be any field in Theorem~\ref{general}. It has valuation $v(f)=\min\supp f$ for $f\ne0$, with $v(0)=+\infty$. Its residue field is $k$ and its value group is $\Gamma$. We have proved closure of the permitted supports under finite unions and under forming the monoid of any positive member. These statements also hold when all well-ordered supports are permitted.
 
 \begin{lemma}\label{hensel}
-The valued field $\K{\delta}$ is henselian.
+The valued field $K$ is henselian.
 \end{lemma}
 \begin{proof}
-Let a polynomial over the valuation ring have a simple root in its reduction. Translate that root, viewed as a constant, to zero. Write the translated polynomial as $\sum_{i=0}^d (b_i+h_i)Y^i$, with $b_i\in k$, $b_0=0$, $b_1\ne0$, and every $h_i$ of positive valuation or zero. Find a formal series $U$ with constant term zero in $k[[T_0,\ldots,T_d]]$ satisfying
+Take a polynomial over the valuation ring with a simple root in its reduction. Translate that root, viewed as a constant, to zero. The resulting polynomial has the form $\sum_{i=0}^d (b_i+h_i)Y^i$, where $b_i\in k$, $b_0=0$, $b_1\ne0$, and $v(h_i)>0$. Solve
 \[
- \sum_{i=0}^d(b_i+T_i)U^i=0.
+               \sum_{i=0}^d(b_i+T_i)U^i=0
 \]
-After terms below degree $j$ have been chosen, the degree-$j$ equation determines the next homogeneous part by multiplication by $b_1$. Thus the recursion defines $U$ in every degree.
+for $U\in k[[T_0,\ldots,T_d]]$ with constant term zero. Once terms of degree less than $j$ have been found, the unknown homogeneous term of degree $j$ enters only through multiplication by $b_1$, giving the recursion.
 
-Set $T_i=h_i$, and let $S$ be the finite union of their positive supports. For a fixed exponent, Lemma~\ref{support} allows finitely many words in $S$ and hence finitely many ways of assigning their letters to the $d+1$ variables. Evaluation is therefore well-defined coefficientwise and respects addition and multiplication. The evaluated $U$ has positive valuation or is zero; its support is contained in $[S]$ and has order type below $\delta$. It lifts the designated simple root. This is the simple-root form of Hensel's lemma.
+Put $S=\bigcup_i\supp h_i$. Substitution of $h_i$ for $T_i$ is valid because a given exponent is represented by only finitely many words in $S$, each with finitely many assignments of variables to letters. Thus every coefficient calculation, including multiplication, involves just finite sums. The evaluated $U$ is supported in $[S]$, has positive valuation and lifts the designated root after undoing the translation. This is the simple-root criterion.
 \end{proof}
 
-\section{The wild characteristic}
-Assume now that $\Gamma$ is divisible and $k$ is algebraically closed. In characteristic $p>0$ the cutoff is perfect: take $p$th roots coefficientwise and divide every exponent by $p$. This preserves the support order type. Write $f=f_-+a+f_+$ by the signs of its exponents. Choose $c\in k$ with $c^p-c=a$. Then
+\begin{proof}[Algebraic closure in Theorem~\ref{div}]
+Suppose $\Gamma$ is divisible and $k$ algebraically closed. We may assume $\Gamma\ne0$. If the characteristic is $p>0$, the field is perfect. Take $p$th roots of coefficients and divide each exponent by $p$, preserving order types. Write $f=f_-+c+f_+$ by signs of exponents. Choose $u\in k$ with $u^p-u=c$. Then
 \begin{equation}\label{as}
- y=\sum_{n\ge1} f_-^{\,p^{-n}}+c-\sum_{n\ge0}f_+^{\,p^n}
- \quad\text{satisfies}\quad y^p-y=f .
+         y=\sum_{n\ge1} f_-^{\,p^{-n}}+u
+                     -\sum_{n\ge0} f_+^{\,p^n},
+         \qquad y^p-y=f .
 \end{equation}
-The negative support has the product bound in Lemma~\ref{support}. The positive support lies in $[\supp f_+]$. At any fixed negative exponent $\eta$, contributions from infinitely many $n$ would put the strictly decreasing sequence $p^n\eta$ in $\supp f_-$. At a positive exponent they would put infinitely many $\eta/p^n$ in $\supp f_+$. Both series in \eqref{as} are consequently Hahn summable, and taking the $p$th power shifts the two indices as asserted.
+Indeed the negative exponents are in the image of $\supp f_-\times\mathbb N_{>0}$ under $(x,n)\mapsto x/p^n$, increasing in both variables. If the first factor has type $\alpha$, the maximal-order-type argument of Lemma~\ref{support} bounds the image by $\alpha\odot\omega<\delta$. Here $\delta>\omega$ and \eqref{nap} applies. The positive exponents lie in $[\supp f_+]$. Infinitely many contributions at a negative exponent $\eta$ would put a decreasing sequence of the form $p^n\eta$ into $\supp f_-$. At a positive exponent the corresponding forbidden sequence is $\eta/p^n$. Hence both series are summable. Frobenius shifts their indices, proving \eqref{as}.
 
-\begin{proof}[Algebraic closure in Theorem~\ref{cut}]
-Put $K=\K{\delta}$. If $L/K$ is finite Galois, henselianity gives a unique extension of the valuation. The fundamental inequality gives finite residue degree and finite value-group index. The respective extensions are trivial: the residue field is algebraically closed, and if $m\gamma$ belongs to $\Gamma$, divisibility gives its unique $m$th part in $\Gamma$. Ordered groups are torsion-free. Thus $L/K$ is immediate.
+Let $L/K$ be a finite Galois extension. The valuation extends uniquely by henselianity. The fundamental inequality gives finite residue degree and finite value-group index. The residue extension is trivial since $k$ is algebraically closed. If a positive integer multiple of a value in $L$ lies in $\Gamma$, its unique quotient by that integer is already in $\Gamma$ by divisibility and torsion-freeness. Thus $L/K$ is immediate.
 
-For $u\ne0$ in $L$ and $\sigma\in\operatorname{Gal}(L/K)$ we have
+For $w\in L^\times$ and $\sigma\in\operatorname{Gal}(L/K)$ we have
 \[
- v\bigl(\sigma(u)/u-1\bigr)>0
+                     v\bigl(\sigma(w)/w-1\bigr)>0 .
 \]
-with $v(0)=+\infty$. Indeed choose $a\in K$ of value $v(u)$; the nonzero residue of $u/a$ lies in $k$ and is fixed by $\sigma$. If $\sigma$ had prime order $\ell$ invertible in $k$, it would be diagonalizable as a $K$-linear map, since $k$ contains all $\ell$th roots of unity. A nonidentity eigenvalue is a constant of residue different from one, contradicting the displayed inequality on its eigenvector. By Cauchy's theorem the Galois group is trivial in characteristic zero and a $p$-group in characteristic $p$. A nontrivial finite $p$-group has a cyclic quotient of order $p$. Its fixed-field correspondence would give a cyclic degree-$p$ extension, excluded by Artin--Schreier theory and \eqref{as}. Hence there are no nontrivial finite Galois extensions. The field is perfect in both cases, so every irreducible polynomial has degree one.
+Choose $a\in K^\times$ of value $v(w)$. The nonzero residue of $w/a$ belongs to $k$ and is fixed by $\sigma$, which proves the inequality. If $\sigma$ had prime order $\ell$ invertible in $k$, it would be diagonalizable over $K$ because all $\ell$th roots of unity are constants. An eigenvalue different from $1$ would contradict the inequality on its eigenvector. By Cauchy's theorem the Galois group is trivial in characteristic zero and a $p$-group in characteristic $p$. A nontrivial finite $p$-group has a cyclic quotient of order $p$. The corresponding cyclic extension of $K$ is excluded by Artin--Schreier theory and \eqref{as}. Finally $K$ is perfect, so the absence of nontrivial finite Galois extensions gives algebraic closure.
 \end{proof}
 
-\section{A single group detects the wrong cutoffs}
-For a successor $\delta=\alpha+1\ge\omega$, place a well-ordered copy $I$ of $\alpha$ in a bounded interval of $\mathbb Q$. A series supported on $\{e_q:q\in I\}$ and a monomial at an index above $I$ each satisfy the cutoff in $\Gamma_*$. Their sum has support of type $\alpha+1$.
+\section{Borel envelopes for coefficient presentations}\label{families}
 
-Let $\delta$ now be a countable limit and assume the cutoff in $\Gamma_*$ is a field. For each $0<\alpha<\delta$ choose $I\subseteq\mathbb Q$ of type $\alpha$. With $h=\sum_{q\in I}t^{e_q}$ both $h$ and $1-h$ satisfy the cutoff. The latter has support of type $1+\alpha<\delta$. In characteristic zero the support of $(1-h)^{-1}$ is the entire monoid on these generators: for a finite multiplicity vector $(m_q)$ the coefficient is the nonzero multinomial with total degree $\sum m_q$. Greatest-index comparison identifies that monoid with $\omega^\alpha$, by Cantor normal form.
+A Borel field is a standard Borel space with Borel field operations. Montalbán and Nies \cite[Question~2.8]{mn} ask whether every such field embeds by a Borel homomorphism into an algebraically closed Borel field. He records the question as Problem~5.2 in \cite{he}. The companion preprint \cite{obstruct} constructs counterexamples to the general assertion. Here a \emph{Hahn presentation} means an embedding into $k_0((t^{\Gamma_0}))$ for a countable ordered group $\Gamma_0$, with each coefficient a Borel function of the element being presented.
 
-In characteristic $p$ some multinomials vanish, but enough survive. Assign pairwise disjoint infinite subsets $D_q\subseteq\mathbb N$ to the countably many $q\in I$. Allow the multiplicity at $q$ to be zero or one member of $\{p^j:j\in D_q\}$. There are $\omega$ choices at each coordinate, in increasing order. For each finite vector of such multiplicities the nonzero base-$p$ digits occupy distinct places. If $m=\sum_q m_q$, then
-\[
- h^m=\prod_{j:\,p^j\ \mathrm{used}} h^{p^j},
- \qquad h^{p^j}=\sum_{q\in I}t^{p^j e_q}.
-\]
-The specified monomial occurs exactly once. Independence of the basis $e_q$ and uniqueness of base-$p$ digits force every choice in the product; no other power of $h$ contributes to that exponent. The surviving vectors already have order type $\omega^\alpha$ by increasing relabeling of the coordinate multiplicities. Thus $\omega^\alpha<\delta$ in every characteristic. Taking the supremum over $\alpha<\delta$ gives $\omega^\delta\le\delta$, hence $\omega^\delta=\delta$. This proves the converse in Theorem~\ref{cut}; the preceding field and henselianity argument also proves the field assertion for arbitrary $k_*$ at every epsilon cutoff.
+Why not simply pass to the full Hahn field? Already for $\Gamma=\mathbb Q$ the valid coefficient arrays form a complete coanalytic subset of $k^{\mathbb Q}$. Indeed fix an embedding into $\mathbb Q$ of the Kleene--Brouwer order on $\mathbb N^{<\mathbb N}$, in which extensions precede prefixes and distinct siblings follow the usual order of their labels. For a tree put coefficient $1$ at images of its nodes and $0$ elsewhere. The support is well ordered exactly for well-founded trees. An infinite branch descends, and in a well-founded tree each subtree is the ordered sum of the child subtrees followed by the root. This gives the lower bound by completeness of well-founded trees \cite[Section~27]{kechris}. A descending sequence witnesses invalidity, giving the upper bound.
 
-\section{Borel envelopes and relative algebraic closure}
-For countable $\Gamma$, $\supp:k^\Gamma\to2^\Gamma$ is Borel. On subsets of $\Gamma$ the property of being well ordered is coanalytic, and its order type is a coanalytic rank. Concretely one restricts the fixed order to the selected indices and applies the well-order rank on codes for countable linear orders, allowing finite domains. Its strict countable initial segments are Borel and every analytic subset of its domain has bounded rank \cite[Sections 27 and 35]{kechris}. Thus each countable cutoff is Borel in $k^\Gamma$. The coefficient at $\gamma$ of a product is a finite sum: pairs from the two supports giving $\gamma$ form an antichain in their componentwise product and are finite. Given an enumeration of $\Gamma$, the finite nonzero summands can consequently be accumulated by eventually constant Borel partial sums. Inversion is Borel as well, since the equation $xy=1$ has a Borel graph and a unique $y$ on nonzero inputs.
-
-\begin{proof}[Proof of Theorem~\ref{borel}]
-The support types of the analytic family are bounded by a countable ordinal. Pick a countable epsilon number above it, for instance by iterating $\xi\mapsto\omega^\xi$ from a sufficiently large successor and taking the supremum. By Theorem~\ref{cut} this gives a Borel algebraically closed envelope. For the first assertion send coefficients of $k_0$ through the given embedding, enlarge $\Gamma_0$ to its countable ordered divisible hull $\mathbb Q\otimes_{\mathbb Z}\Gamma_0$, and insert zero in the new coordinates. The image of $F$ is Borel by Lusin--Souslin, so the envelope contains the image.
-
-In any algebraically closed Borel envelope $E$, let $F\subseteq E$ be a Borel subfield. Code monic polynomials by their finite coefficient lists. The reducible monic polynomials of positive degree form a Borel set: a nontrivial monic factorization is Borel data and has only finitely many possibilities for each polynomial. The countable-section projection theorem \cite[Theorem 18.10]{kechris} applies. In the Borel relation
-\[
- \{(P,x):P\text{ monic irreducible over }F,\quad x\in E,\quad P(x)=0\},
-\]
-projection to $x$ is injective by uniqueness of the minimal polynomial. Its Borel image is the relative algebraic closure of $F$ in $E$. This is an algebraically closed algebraic extension: any polynomial over it splits in $E$, and its roots are algebraic over $F$ by transitivity.
-
-For a Borel family $F_z$ carry the parameter $z$ through each of these relations, projecting $(z,P,x)$ to $(z,x)$. The finite-section and injectivity arguments hold fiber by fiber. A common envelope follows by applying boundedness once to the analytic union of the coefficient codes. With varying countable exponent groups, encode their order and group law on countable domains, and restrict each order to the supplied support before using the same well-order rank. The single ordinal bound again suffices. \end{proof}
-
-The coefficients in $\mathbb F_p((t))$, for example, embed in the countable discrete field $\overline{\mathbb F}_p$. The natural presentation is Borel, and $\varepsilon_0$ suffices for all Laurent inputs and their relative algebraic closure. Formula \eqref{as} identifies explicitly where the root of $X^p-X=t^{-1}$ lives in that envelope. For fields of higher-rank series the same proof uses the group order throughout and requires no Archimedean hypothesis.
-
-\begin{proposition}
-For $\Gamma=\mathbb Q$ and any standard Borel coefficient field, the full set of valid coefficient arrays in $k^{\mathbb Q}$ is complete coanalytic.
-\end{proposition}
+\begin{theorem}\label{borel}
+Let $k$ be an algebraically closed Borel field and let $\Gamma$ be countable and divisible. Every analytic family of valid arrays in $k^\Gamma$ lies in a single algebraically closed Borel cutoff. If a Borel field has a Hahn presentation over a Borel field $k_0$ admitting a Borel embedding into $k$, it has a Borel algebraic closure. The extension can be taken algebraic. A Borel family of presented subfields can be treated simultaneously.
+\end{theorem}
 \begin{proof}
-Take trees $T$ on finite sequences of natural numbers, with the Kleene--Brouwer order (proper extensions precede the original sequence, otherwise compare at the first differing coordinate). This countable linear order on all finite sequences embeds in $\mathbb Q$ by a fixed map $i$. Send $T$ to the array equal to one on $i[T]$ and zero elsewhere. This is continuous in the coordinate coding. The restricted order on $T$ is a well-order exactly when $T$ is well-founded. An infinite branch descends; on a well-founded tree the order below each node is the ordered sum of the child suborders followed by the node, so induction gives a well-order. Completeness of well-founded trees \cite[Section 27]{kechris} proves the assertion.
+The support map into $2^\Gamma$ is Borel. Restricting the group order to the support gives a code for a countable linear order on a possibly finite domain. On the well-orders the order type is a coanalytic rank \cite[Sections~27 and~35]{kechris}. Each fixed countable strict bound gives a Borel set and every analytic family of valid codes has bounded rank. Choose a countable epsilon number strictly above a bound, for instance by iterating $\alpha\mapsto\omega^\alpha$ starting above that bound and taking the supremum. Theorem~\ref{div} gives the algebraically closed cutoff when the group is nonzero. For the zero group use $k$.
+
+Each coordinate of a product is Borel on valid inputs restricted to the cutoff. Pairs contributing to a fixed exponent are an antichain in the componentwise product of the two supports and are finite. In an enumeration of $\Gamma$, the partial sums for the coordinate are therefore eventually constant. The eventual value is Borel by partitioning according to the first index of constancy. The equation $xy=1$ gives a Borel graph with a unique inverse for $x\ne0$, whence inversion is Borel by Lusin--Souslin.
+
+For a Hahn presentation extend the coefficients via $k_0\to k$ and insert zeros in the extra coordinates of the countable divisible hull $\mathbb Q\otimes_{\mathbb Z}\Gamma_0$, ordered by clearing positive denominators. The resulting coefficient map is Borel and injective. Its image is Borel by Lusin--Souslin and lies in a single envelope $E$ as above.
+
+Write $L$ for this Borel subfield of $E$. Code monic polynomials over $L$ by finite coefficient lists. Reducibility in positive degree is Borel. The relation giving a factorization into two monic factors of positive degree is Borel with finite sections, by unique factorization. Apply the countable-section projection theorem \cite[Theorem~18.10]{kechris}. Now in the Borel relation
+\[
+ \{(P,x): P\text{ monic irreducible over }L,\quad x\in E,\quad P(x)=0\}
+\]
+projection to $x$ is injective by uniqueness of the minimal polynomial. Its Borel image is the relative algebraic closure of $L$. A polynomial over this image splits in $E$, and its roots are algebraic over $L$ by transitivity, proving the claim.
+
+For a Borel family $L_z$ of subfields in the coefficient coding, take a common bound on the analytic union. Retain $z$ throughout the factorization relation and project $(z,P,x)$ to $(z,x)$ in the final step. Factorizations still form finite sections and the last projection is still injective. The same proof works for Borelly varying orders on a fixed countable group. The support rank is then applied to the varying order restricted to the support.
 \end{proof}
+
+For example $\mathbb F_p((t))$ has its usual Borel coefficient presentation and embeds via $\mathbb Z\subset\mathbb Q$ and $\mathbb F_p\subset\overline{\mathbb F}_p$. All input supports have type at most $\omega$. The least \emph{field cutoff} for the rational group, $F(\omega)$, already works. Inside that envelope \eqref{as} places a root of $Y^p-Y=t^{-1}$ at the exponents $-1/p,-1/p^2,\ldots$. The minimum concerns cutoffs allowing \emph{all} supports of smaller type. The particular algebraic extension obtained by relative closure can be much smaller.
+
+\section{When the order varies}\label{complex}
+
+Fix the additive group $V=\bigoplus_{n\in\mathbb N}\mathbb Q$ and let $\mathcal O$ be the standard Borel space of translation-invariant linear orders on $V$, coded by their comparisons. Fix any Borel coefficient field $k$. For each fixed countable $\delta$, membership of an array in the cutoff is Borel jointly in the order and the array. There is nevertheless no Borel test for the field property in any of the intermediate cases.
+
+\begin{theorem}\label{hard}
+Let $\delta=F(\lambda)$ with $\lambda$ a nonzero countable limit and $\omega^\lambda\ne\lambda$. The orders in $\mathcal O$ giving a field cutoff form a complete coanalytic set, under Borel reductions. On its complement there is no Borel choice of a nonzero element of the cutoff whose inverse escapes, even with the relative Borel structure on that complement.
+\end{theorem}
+\begin{proof}
+Let $T=\omega^\tau$ as in Theorem~\ref{div}. Failure is equivalent to an increasing sequence of classes indexed by $T$. Positive representatives witness this by countably many comparisons of the form $nx<y$. Existence of the sequence is analytic.
+
+For hardness start with a tree $P\subseteq\mathbb N^{<\mathbb N}$. At every node attach an independent binary word of the same length. Thus the new tree consists of all pairs $(s,w)$ with $s\in P$ and $w\in\{0,1\}^{|s|}$, using simultaneous extension. Label a child by twice the new natural number plus the new bit. Order these nodes by the \emph{reverse} Kleene--Brouwer order. Append a copy of the reverse order on $\mathbb N$ to guarantee an infinite domain. Enumerating the domain by a fixed external enumeration of the ambient codes gives a linear order $L_P$ on $\mathbb N$, Borelly in $P$.
+
+If $P$ is well founded, so is the enlarged tree. Then $L_P$ is a reverse well-order, containing no increasing sequence of type $\omega$. If $P$ has a branch, follow that branch in the first coordinate and allow all binary words in the second. The resulting suborder is the dictionary order on finite binary words with prefixes first and the two symbols ordered by reverse label. The words ending in the larger symbol form a countable dense order without endpoints. For two incomparable words one can extend the smaller. If the smaller is a prefix of the larger, append sufficiently many copies of the smaller symbol and then the larger symbol. This also gives the absence of a first point, and extension gives the absence of a last point. Thus $L_P$ contains a copy of $\mathbb Q$, hence a copy of $T$.
+
+Order $V$ by the sign at the greatest nonzero coordinate in $L_P$. Each comparison uses finitely many coordinates and the chain of classes is precisely $L_P$. We have reduced well-foundedness to the field property. The binary words are essential to this argument. A branch alone in the reversed order would supply an increasing $\omega$, far short of the required $T$.
+
+For the selection claim, the relation between an order and a nonzero cutoff element having an inverse \emph{in} the cutoff is Borel. Indeed project the Borel relation $xy=1$ on pairs of cutoff elements to the order and $x$. This is an injective projection by uniqueness of $y$ in the ambient Hahn field. Hence the relation witnessing escape is Borel as well. Every bad order has such a witness by \eqref{reach} and the constructions of Section~\ref{classification}, since each class of $V$ has a dense component.
+
+If a relatively Borel selector existed on the bad orders, extend it to a Borel map $\mathcal O\to k^V$. For clarity, code the target as a Borel subset of $2^{\mathbb N}$, extend each coordinate set by the definition of relative Borel measurability, and replace outputs outside the code space by a fixed valid code. Testing the extended map against the escape relation would make the bad orders Borel, contradicting completeness.
+\end{proof}
+
+In particular there is no Borel rule returning the least infinite admissible cutoff in this family. The possible minima are bounded by $\varepsilon_0$ and form a countable discrete list. Already the event that the least cutoff equals $F(\omega)$ is complete coanalytic by Theorem~\ref{hard}. The uniform bound in Theorem~\ref{borel} avoids this selection problem.
+
+\section*{Scope of the formal checks}
+
+The accompanying Lean files \cite{second} verify parts of the proof. In the notation of the source, \texttt{scale} is $F$ and \texttt{block} is $B$. The files \texttt{Scales} and \texttt{CutTest} prove the ordinal jump criterion, cofinality, the boundary computation and the rank test for a hereditary collection of lengths. \texttt{Mixed} proves the natural-sum estimates and the induction that bounds the mixed exponent from the successor and limit inequalities.
+
+\texttt{SparseChoice} proves the finite-exclusion construction for real components and uniqueness against competing words of arbitrary length. \texttt{SumOrder} proves the ordered block construction for positive weighted sums in $\mathbb R$ by using ordinal quotient and remainder to index the blocks. \texttt{NoCarries} and \texttt{FrobeniusDigits} prove uniqueness of the digit assignment and the coefficient identity in the finite multivariate polynomial ring. The passage to Hahn series, the decreasing-class construction, the decomposition into intervals and the valued-field and Borel arguments are proved in the text.
 
 \section*{Acknowledgment}
-I initiated this project to investigate published questions in mathematical logic and asked that the results be checked against the original problems and earlier work. Astra, an OpenAI system, developed the support-cutoff argument and the proofs, and assisted with the manuscript.
 
-\begin{thebibliography}{9}
-\bibitem{mn} A.~Montalbán and A.~Nies, \emph{Borel structures: a brief survey}, in \emph{Effective Mathematics of the Uncountable}, Lecture Notes in Logic 41 (2013), 124--134. \href{https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf#page=6}{Question 2.8}.
-\bibitem{he} J.~He, Section 5 of \emph{Open Problems in Mathematical Logic} (2026). \href{https://arxiv.org/pdf/2608.26628#page=8}{Problem 5.2}.
-\bibitem{rayner} F.~J.~Rayner, \emph{An algebraically closed field}. \href{https://doi.org/10.1017/S0017089500000422}{Glasgow Mathematical Journal}.
-\bibitem{kks} L.~S.~Krapp, S.~Kuhlmann and M.~Serra, \emph{On Rayner structures}. \href{https://arxiv.org/abs/2004.03239}{arXiv:2004.03239}.
-\bibitem{ve} L.~van den Dries and P.~Ehrlich, \emph{Erratum to ``Fields of surreal numbers and exponentiation''}, Fund.\ Math.\ \textbf{168} (2001), 295--297. \href{https://www.impan.pl/shop/publication/transaction/download/product/88833}{Corrected support bound}.
-\bibitem{jp} D.~H.~J.~de Jongh and R.~Parikh, \emph{Well-partial orderings and hierarchies}, Indag.\ Math.\ \textbf{39} (1977), 195--207. \href{https://doi.org/10.1016/1385-7258(77)90067-1}{Journal article}.
-\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{Book}.
+I initiated the project on Borel fields and requested a reexamination of the earlier results. Astra, an OpenAI Codex assistant, developed the classification and constructions, wrote the proofs and text, and carried out the partial Lean formalization and finite checks.
+
+\begin{thebibliography}{99}
+\bibitem{jp} D.~H.~J. de Jongh and R.~Parikh, \emph{Well-partial orderings and hierarchies}, \href{https://doi.org/10.1016/1385-7258(77)90067-1}{Indag.\ Math.\ \textbf{39} (1977), 195--207}.
+\bibitem{he} J.~He, Section~5 of \emph{Open Problems in Mathematical Logic} (2026), \href{https://arxiv.org/pdf/2608.26628#page=8}{Problem~5.2}.
+\bibitem{higman} G.~Higman, \emph{Ordering by divisibility in abstract algebras}, \href{https://doi.org/10.1112/plms/s3-2.1.326}{Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 326--336}.
+\bibitem{kechris} A.~S.~Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical Descriptive Set Theory}}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{kks} L.~S.~Krapp, S.~Kuhlmann and M.~Serra, \emph{On Rayner structures}, \href{https://arxiv.org/abs/2004.03239}{arXiv:2004.03239}, in particular Proposition~3.15, Theorem~3.18 and Example~3.19.
+\bibitem{holder} F.-V.~Kuhlmann, \emph{Valued modules and vector spaces}, Chapter~3 of \emph{Valuation Theory}, \href{https://www.fvkuhlmann.de/bookch3.pdf#page=27}{Theorem~3.55}.
+\bibitem{mn} A.~Montalbán and A.~Nies, \emph{Borel structures: a brief survey}, in \emph{Effective Mathematics of the Uncountable}, Lecture Notes in Logic 41 (2013), 124--134, \href{https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf#page=6}{Question~2.8}.
+\bibitem{first} Z.~Nie, \emph{Borel algebraic closures in Hahn fields}, \href{https://github.com/GhoulRabbit/borel-hahn-closures/blob/v1.0/paper.pdf}{version~1.0}, 6 December 2026.
+\bibitem{obstruct} Z.~Nie, \emph{Borel fields with no Borel algebraically closed extension}, \href{https://github.com/GhoulRabbit/borel-field-obstruction/blob/0153c3f54df5bf9985be5ba96dfef57f038ba88e/paper.pdf}{version~2.0}, 18 December 2026.
+\bibitem{second} Z.~Nie, \emph{Formal checks for Borel algebraic closures in Hahn fields}, \href{https://github.com/GhoulRabbit/borel-hahn-closures/tree/v2.0/lean}{Lean sources and verification record}, version~2.0, 2026.
+\bibitem{rayner} F.~J.~Rayner, \emph{An algebraically closed field}, \href{https://doi.org/10.1017/S0017089500000422}{Glasgow Math.\ J.\ \textbf{9} (1968), 146--151}.
+\bibitem{ve} L.~van den Dries and P.~Ehrlich, \emph{Erratum to \textquotedblleft Fields of surreal numbers and exponentiation\textquotedblright}, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/88833}{Fund.\ Math.\ \textbf{168} (2001), 295--297}.
+\bibitem{wy} S.~Wang and Y.~Yuan, \emph{The order types of the supports of $p$-adic algebraic Hahn series}, \href{https://arxiv.org/abs/2610.13014}{arXiv:2610.13014}, 2026.
 \end{thebibliography}
 \end{document}

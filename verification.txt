@@ -1,0 +1,4 @@
+Geometric series on seven rational generators. Verified 209 assignments in characteristics 2, 3, 5, 7 and a cancellation control.
+Decreasing classes. Verified 1953 order comparisons and 3003 multiplicity vectors.
+Mixed estimate. Verified 19683 instances of (2.4), 14580 of them strict.
+Branch construction. Verified 8001 strict intermediate words.

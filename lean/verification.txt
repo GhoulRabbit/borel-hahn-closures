@@ -1,0 +1,66 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+HahnCut/Scales.lean  SHA-256 d57bf3eb7b19bfb9bc7259993b2b71f837ea48e4c92667581a6f250b9883cffd
+HahnCut/CutTest.lean  SHA-256 433027f80f3c634f203bec324cd1761c400b1baebbfcc851c2fa26033e0a6771
+HahnCut/SumOrder.lean  SHA-256 a1d2f8d20ed3f897bb726b72450f00b189241d73a62a48554ef8f81a1555f3ef
+HahnCut/NoCarries.lean  SHA-256 af6d3875e66bf01474598b000b12f5ddf1488744866a0c3555f254a6ed9273a0
+HahnCut/FrobeniusDigits.lean  SHA-256 b3d0f2757d6eb04b77e7a7fad521dc36e18fb43a22496095376f0b5d0ea51801
+HahnCut/SparseChoice.lean  SHA-256 e6015651ad8c3ae19f5ba32de82e086828916f3bc76e1787e55339578e64cec4
+HahnCut/Mixed.lean  SHA-256 d89becf4f69b916269558fe51e51732bb4bd2dae94c47f34f20ffcc472dfcbd0
+HahnCut.lean  SHA-256 4fc75071306a79055a6ba2dcf408a9bb9ae193f19ec206b46d912427a54e406c
+
+HahnScales.scale_zero  [Classical.choice, Quot.sound, propext]
+HahnScales.scale_lt  [Classical.choice, Quot.sound, propext]
+HahnScales.scale_ge  [Classical.choice, Quot.sound, propext]
+HahnScales.scale_limit  [Classical.choice, Quot.sound, propext]
+HahnScales.scale_bounds  [Classical.choice, Quot.sound, propext]
+HahnScales.jump_iff  [Classical.choice, Quot.sound, propext]
+HahnScales.scale_cofinal  [Classical.choice, Quot.sound, propext]
+HahnScales.single_jump  [Classical.choice, Quot.sound, propext]
+HahnScales.block_limit  [Classical.choice, Quot.sound, propext]
+HahnScales.block_succ  [Classical.choice, Quot.sound, propext]
+HahnScales.block_zero  [Classical.choice, Quot.sound, propext]
+HahnScales.block_induction  [Classical.choice, Quot.sound, propext]
+HahnScales.block_lt_iff  [Classical.choice, Quot.sound, propext]
+HahnScales.smaller_input  [Classical.choice, Quot.sound, propext]
+HahnScales.translate_tail  [Classical.choice, Quot.sound, propext]
+HahnScales.below_tail  [Classical.choice, Quot.sound, propext]
+HahnScales.at_tail  [Classical.choice, Quot.sound, propext]
+HahnScales.rank_iff  [Classical.choice, Quot.sound, propext]
+HahnScales.exact_cut  [Classical.choice, Quot.sound, propext]
+HahnScales.test_nonfixed  [Classical.choice, Quot.sound, propext]
+HahnScales.epsilon_suffices  [Classical.choice, Quot.sound, propext]
+HahnTails.long_of_cofinal  [Classical.choice, Quot.sound, propext]
+HahnTails.positive_scale  [Classical.choice, Quot.sound, propext]
+HahnTails.concatenate  [Classical.choice, Quot.sound, propext]
+HahnTails.weighted_order  [Classical.choice, Quot.sound, propext]
+HahnDigits.read_succ  [Classical.choice, Quot.sound, propext]
+HahnDigits.read_bound  [Classical.choice, Quot.sound, propext]
+HahnDigits.read_injective  [Classical.choice, Quot.sound, propext]
+HahnDigits.mult_expansion  [Classical.choice, Quot.sound, propext]
+HahnDigits.assignment_unique  [Classical.choice, Quot.sound, propext]
+HahnDigits.vector_apply  [Classical.choice, Quot.sound, propext]
+HahnDigits.vector_injective  [Classical.choice, Quot.sound, propext]
+HahnDigits.degree_identity  [Classical.choice, Quot.sound, propext]
+HahnDigits.frobenius_expansion  [Classical.choice, Quot.sound, propext]
+HahnDigits.frobenius_coefficient  [Classical.choice, Quot.sound, propext]
+SparseChoice.partWeight_row  [Classical.choice, Quot.sound, propext]
+SparseChoice.separated_of_avoids  [Classical.choice, Quot.sound, propext]
+SparseChoice.choose_separated  [Classical.choice, Quot.sound, propext]
+SparseChoice.size_bounds  [Classical.choice, Quot.sound, propext]
+SparseChoice.strip  [Classical.choice, Quot.sound, propext]
+SparseChoice.protected_sum  [Classical.choice, Quot.sound, propext]
+MixedRank.small_remainder  [Classical.choice, Quot.sound, propext]
+MixedRank.next_block  [Classical.choice, Quot.sound, propext]
+MixedRank.finite_blocks  [Classical.choice, Quot.sound, propext]
+MixedRank.principal_power  [Classical.choice, Quot.sound, propext]
+MixedRank.append_right  [Classical.choice, Quot.sound, propext]
+MixedRank.mixed_step  [Classical.choice, Quot.sound, propext]
+MixedRank.mixed_induction  [Classical.choice, Quot.sound, propext]
+MixedRank.mixed_strict  [Classical.choice, Quot.sound, propext]
+MixedRank.separated_runs  [Classical.choice, Quot.sound, propext]
+
+7 proof modules, one aggregate import, 50 theorems.
+Exit status 0.
