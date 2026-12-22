@@ -25,7 +25,7 @@
 \noindent\textbf{Abstract.}
 We determine, for each ordered abelian group, which countably infinite strict bounds on the order type of a Hahn support define subfields. The answer is independent of the coefficient field. For rational exponents the least such bound is $\omega^{\omega^\omega}$. Requiring one bound to work for all groups raises the minimum to $\varepsilon_0$. The proof gives sharp bounds for supports of reciprocals, attained with unit coefficients even in positive characteristic. In groups with both discrete and dense components, the order of the components alone can give the wrong answer. We identify the additional obstruction. For every intermediate candidate the orders on a fixed countable rational vector space that give a field form a complete coanalytic set. We also construct uniform Borel algebraic closures for fields presented by Hahn coefficients.
 
-\section{How much room does a reciprocal need?}
+\section{Support bounds for reciprocals in Hahn fields}
 
 Let $q_0<q_1<\cdots$ be primes. Even over the field of two elements the series
 \[
@@ -154,7 +154,7 @@ For the upper bound translate a nonempty well-ordered set by its minimum so it i
 Finally this ordered sum contains no order copy of $\mathbb Q$. At a successor, two distinct rationals must share a top coordinate, since the integers admit no order copy of $\mathbb Q$. The interval between them would give a copy at the previous stage. At a limit, any two bounding points lie in a common earlier convex subgroup. The same interval argument finishes the induction.
 \end{proof}
 
-\section{Keeping enough terms in positive characteristic}\label{lower}
+\section{Truncation bounds in positive characteristic}\label{lower}
 
 Fix a countable ordinal $b$ and put $\rho=F(b)$. In particular $\rho$ is an infinite limit ordinal and $u+v<\rho$ whenever $u,v<\rho$. Every final segment of a well-order of type $\rho$ still has type $\rho$ if it is nonempty. Deleting finitely many points also preserves this type.
 
@@ -240,7 +240,7 @@ The greatest interval at which two retained vectors differ decides their compari
 by continuity. The upper bound proved in Section~\ref{upper} applies, since each chosen class has support type $F(b)<F(b+1)$. It forces equality throughout. The construction of $S$ preceded the choice of $p$.
 \end{proof}
 
-\section{The two obstructions}\label{classification}
+\section{Obstructions to algebraic closure}\label{classification}
 
 We first prove necessity. A preliminary observation will also deal with the case in which $\Gamma$ contains no copy of the rational order.
 
@@ -271,7 +271,7 @@ Then $T\le\kappa<\delta=\omega^\kappa$. If $\kappa\in\mathcal W$, Lemma~\ref{thi
 \end{equation}
 since $1+\tau=\tau$. This is the obstruction in the second example after Theorem~\ref{general}. Taking one generator per class there gives only $\omega^T<\delta$.
 
-\subsection*{Why the last term suffices}
+\subsection*{Ordinal estimates for the final term}
 
 For later use, whenever $a<\lambda$ and $t<T$ we have
 \begin{equation}\label{margin}
@@ -281,7 +281,7 @@ Choose $v<\tau$ with $t<\omega^v$, using continuity at the limit $\tau$. Since $
 
 For an epsilon number $\delta$, we have $F(\delta)=\delta$. If $S$ has type $\alpha<\delta$, take $a<\delta$ with $\alpha<F(a)$ by continuity. The number of classes met, in their order, has type $\theta\le\alpha$. Theorem~\ref{sharp} bounds the monoid by $B(a,\theta)<\delta$, because $\omega^a,\theta<\delta$ and $\delta=F(\delta)$ is closed under ordinal products below it. This also gives a direct proof for the uniform case.
 
-\subsection*{Putting the discrete intervals together}
+\subsection*{Assembly of the discrete intervals}
 
 It remains to show that the two tests in \eqref{both} suffice for a non-epsilon candidate. We prove
 \begin{equation}\label{mono}
@@ -395,7 +395,7 @@ For a Borel family $L_z$ of subfields in the coefficient coding, take a common b
 
 For example $\mathbb F_p((t))$ has its usual Borel coefficient presentation and embeds via $\mathbb Z\subset\mathbb Q$ and $\mathbb F_p\subset\overline{\mathbb F}_p$. All input supports have type at most $\omega$. The least \emph{field cutoff} for the rational group, $F(\omega)$, already works. Inside that envelope \eqref{as} places a root of $Y^p-Y=t^{-1}$ at the exponents $-1/p,-1/p^2,\ldots$. The minimum concerns cutoffs allowing \emph{all} supports of smaller type. The particular algebraic extension obtained by relative closure can be much smaller.
 
-\section{When the order varies}\label{complex}
+\section{Variation of the underlying order}\label{complex}
 
 Fix the additive group $V=\bigoplus_{n\in\mathbb N}\mathbb Q$ and let $\mathcal O$ be the standard Borel space of translation-invariant linear orders on $V$, coded by their comparisons. Fix any Borel coefficient field $k$. For each fixed countable $\delta$, membership of an array in the cutoff is Borel jointly in the order and the array. There is nevertheless no Borel test for the field property in any of the intermediate cases.
 
@@ -425,8 +425,7 @@ The accompanying Lean files \cite{second} verify parts of the proof. In the nota
 \texttt{SparseChoice} proves the finite-exclusion construction for real components and uniqueness against competing words of arbitrary length. \texttt{SumOrder} proves the ordered block construction for positive weighted sums in $\mathbb R$ by using ordinal quotient and remainder to index the blocks. \texttt{NoCarries} and \texttt{FrobeniusDigits} prove uniqueness of the digit assignment and the coefficient identity in the finite multivariate polynomial ring. The passage to Hahn series, the decreasing-class construction, the decomposition into intervals and the valued-field and Borel arguments are proved in the text.
 
 \section*{Acknowledgment}
-
-I initiated the project on Borel fields and requested a reexamination of the earlier results. Astra, an OpenAI Codex assistant, developed the classification and constructions, wrote the proofs and text, and carried out the partial Lean formalization and finite checks.
+I initiated the project on Borel fields and requested a reexamination of the earlier results. Astra, an AI assistant from OpenAI, developed the classification and constructions, wrote the proofs and text, and carried out the partial Lean formalization and finite checks.
 
 \begin{thebibliography}{99}
 \bibitem{jp} D.~H.~J. de Jongh and R.~Parikh, \emph{Well-partial orderings and hierarchies}, \href{https://doi.org/10.1016/1385-7258(77)90067-1}{Indag.\ Math.\ \textbf{39} (1977), 195--207}.

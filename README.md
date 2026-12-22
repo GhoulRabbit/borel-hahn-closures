@@ -46,4 +46,4 @@ Astra, an OpenAI Codex assistant, developed the classification and constructions
 
 Zirun Nie. Borel algebraic closures in Hahn fields. Preprint, version 2.0, 19 December 2026. https://github.com/GhoulRabbit/borel-hahn-closures/blob/v2.0/paper.pdf
 
-PDF SHA-256 `c641b262e9d66c3b9f7650ebf9d6ee310e41f965e03bfa18aac12d44c3f89e77`
+PDF SHA-256 `bcb2516653105cbf37131ec7bb002823f6ae909e80c45c01b612c7ae7f1225c1`
