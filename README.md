@@ -5,7 +5,9 @@ Preprint · v2.0 · 19 December 2026
 
 [Read the paper](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/borel-hahn-closures/) · [Source](paper.tex) · [Lean](lean/README.md) · [First version](https://github.com/GhoulRabbit/borel-hahn-closures/blob/v1.0/paper.pdf)
 
-## When do Hahn series with support order type below a fixed ordinal form a field?
+## Support order types of Hahn series fields
+
+When do Hahn series with support order type below a fixed ordinal form a field?
 
 In characteristic two, summing monomials with exponents 2 − 1/q over all primes q gives a series h of support type ω. The support of 1/(1 − h) has type ω^ω. Distinct binary places let us keep arbitrarily many successive blocks of terms despite cancellation.
 
@@ -20,13 +22,17 @@ If the group contains no rational order, the classes are well ordered, say of ty
 
 [Theorem 1.2](paper.pdf#page=3) gives a sharp bound on the support of a reciprocal. A single support with unit coefficients realizes equality in every characteristic under the hypotheses there.
 
-## Which Borel fields admit Borel algebraic closures?
+## Borel algebraic closures
+
+Which Borel fields admit Borel algebraic closures?
 
 A Borel field with a coefficientwise Borel Hahn presentation over a countable exponent group has a Borel algebraic closure whenever the coefficient field admits a Borel embedding into an algebraically closed Borel field. This answers [Montalbán and Nies, Question 2.8](https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf#page=6) (Tianyuan Problem 5.2) for these presentations. The [companion preprint](https://github.com/GhoulRabbit/borel-field-obstruction/blob/0153c3f54df5bf9985be5ba96dfef57f038ba88e/paper.pdf) gives counterexamples for general Borel fields.
 
 Fix the additive group of a countable direct sum of copies of ℚ. For each intermediate candidate bound, the orders giving a field form a complete coanalytic set. Even on the bad orders there is no relatively Borel choice of a series witnessing failure of closure under inversion. See [Sections 6 and 7](paper.pdf#page=15).
 
-## 哪些支集序型上界能让 Hahn 级数对取逆封闭？
+## Hahn 级数域中支集序型的上界
+
+哪些支集序型上界能让 Hahn 级数对取逆封闭？
 
 固定有序阿贝尔群，让支集序型严格小于一个可数无穷序数。哪些上界能给出子域，完全由指数群决定。有理数指数允许的最小上界远小于对所有指数群都有效的最小上界。即使固定群的加法，只改变群序，对每个中间候选上界，判定所得集合是否为域也是完全余解析问题。
 
@@ -40,7 +46,7 @@ Run `python verify_examples.py` with Python 3.10 or later and compare the output
 
 [v1.0](https://github.com/GhoulRabbit/borel-hahn-closures/tree/v1.0) of 6 December 2026 treated the uniform bound. [v2.0](https://github.com/GhoulRabbit/borel-hahn-closures/tree/v2.0) gives the classification for each group, the sharp reciprocal estimate, and the complexity and selection results.
 
-Astra, an OpenAI Codex assistant, developed the classification and constructions, wrote the proofs and text, and carried out the partial Lean formalization and finite checks.
+Astra, an AI assistant from OpenAI, developed the classification and constructions, wrote the proofs and text, and carried out the partial Lean formalization and finite checks.
 
 ## Citation
 
